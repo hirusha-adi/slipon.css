@@ -479,7 +479,84 @@ function launchers() {
   });
 }
 
+// Leave wheel, touch and scrollbar input to native scrolling. Derive state from
+// the snapped track position so keyboard and pointer controls stay in sync.
+function carousel(root) {
+  const track = root.querySelector('[data-so-track]');
+  if (!track?.childElementCount) return;
+  const slides = Array.from(track.children);
+  const prev = root.querySelector('[data-so-prev]');
+  const next = root.querySelector('[data-so-next]');
+  const count = root.querySelector('[data-so-count]');
+  const last = slides.length - 1;
+  root.setAttribute('aria-roledescription', 'carousel');
+  if (!root.hasAttribute('role') && root.localName !== 'section')
+    root.setAttribute('role', 'group');
+  if (!track.hasAttribute('tabindex')) track.tabIndex = 0;
+  for (const button of [prev, next]) button?.setAttribute('aria-controls', identify(track));
+  count?.setAttribute('aria-live', 'polite');
+  slides.forEach((slide, index) => {
+    if (!slide.hasAttribute('role') && slide.localName === 'div')
+      slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    if (!slide.hasAttribute('aria-label') && !slide.hasAttribute('aria-labelledby')) {
+      slide.setAttribute('aria-label', index + 1 + ' / ' + slides.length);
+    }
+  });
+
+  let active = -1;
+  const stride = () => (track.scrollWidth - track.clientWidth) / last;
+  function update(index) {
+    if (index === active) return;
+    active = index;
+    const focus = document.activeElement;
+    if (
+      (focus === prev && index === 0) ||
+      (focus === next && index === last) ||
+      (track.contains(focus) && focus !== track && !slides[index].contains(focus))
+    ) {
+      track.focus({ preventScroll: true });
+    }
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
+    });
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === last;
+    if (count) count.textContent = index + 1 + ' / ' + slides.length;
+  }
+
+  function move(index, behavior = 'auto') {
+    if (index < 0 || index > last || !last) return;
+    track.scrollTo({ left: index * stride() * (track.matches(':dir(rtl)') ? -1 : 1), behavior });
+  }
+  function sync() {
+    const step = stride();
+    if (step > 0) update(Math.min(last, Math.round(Math.abs(track.scrollLeft) / step)));
+  }
+  update(0);
+  if (!last) return;
+  sync();
+  prev?.addEventListener('click', () => move(active - 1));
+  next?.addEventListener('click', () => move(active + 1));
+  track.addEventListener('scroll', sync, { passive: true });
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track || event.altKey || event.metaKey || event.ctrlKey) return;
+    const rtl = track.matches(':dir(rtl)');
+    const destination = {
+      Home: 0,
+      End: last,
+      ArrowLeft: active + (rtl ? 1 : -1),
+      ArrowRight: active + (rtl ? -1 : 1),
+    }[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    move(destination);
+  });
+  new ResizeObserver(() => move(active, 'instant')).observe(track);
+}
+
 const widgets = [
+  ['[data-so-carousel]', carousel],
   ['[data-so-tabs]', tabs],
   ['dialog[data-so-command]', command],
   ['[popover][data-so-menu]', menu],

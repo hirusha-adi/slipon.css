@@ -17,6 +17,16 @@ export const catalog = [
   ],
   [
     'General',
+    'group',
+    'Button groups',
+    'Group related actions without losing the individual tab stops. For segmented panel switching, use tabs.',
+    `<div class="so-group" role="group" aria-label="Download stylesheet">
+  <a href="dist/slipon.css" download class="so-button so-outline">Readable</a>
+  <a href="dist/slipon.min.css" download class="so-button so-outline">Minified</a>
+</div>`,
+  ],
+  [
+    'General',
     'badges',
     'Badges and avatars',
     'Short labels can convey status without relying on color. Use an image with meaningful alt text or a pair of initials.',
@@ -78,6 +88,28 @@ export const catalog = [
     <a href="examples/workshop.html">View agenda</a>
   </article>
 </div>`,
+  ],
+  [
+    'General',
+    'carousel',
+    'Carousel',
+    'Swipe across the track or focus it to use the arrow keys. Slides stay scrollable without the module. No automatic motion interrupts reading.',
+    `<section data-so-carousel aria-label="Featured projects">
+  <div data-so-track tabindex="0" aria-label="Slides" role="group">
+    <article><h3>Relay</h3><p>A shared project tracker.</p>
+      <a href="examples/dashboard.html">View tracker</a></article>
+    <article><h3>Fieldwork Journal</h3><p>An illustrated field note.</p>
+      <a href="examples/journal.html">Read the essay</a></article>
+    <article><h3>Type Day</h3><p>A one-day design conference.</p>
+      <a href="examples/workshop.html">Plan your day</a></article>
+  </div>
+  <div class="so-row">
+    <button type="button" data-so-prev class="so-outline so-small">Previous</button>
+    <span data-so-count></span>
+    <button type="button" data-so-next class="so-outline so-small">Next</button>
+  </div>
+</section>`,
+    true,
   ],
   [
     'Forms',
@@ -168,6 +200,32 @@ export const catalog = [
   ],
   [
     'Navigation',
+    'breadcrumbs',
+    'Breadcrumbs',
+    'Use a labelled navigation landmark and an ordered list of destinations. Separators are drawn in CSS and follow the writing direction.',
+    `<nav class="so-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="components.html">Components</a></li>
+    <li aria-current="location">Breadcrumbs</li>
+  </ol>
+</nav>`,
+  ],
+  [
+    'Navigation',
+    'pagination',
+    'Pagination',
+    'A row of links makes each page bookmarkable. Use aria-current on exactly one link. This example navigates between guide sections.',
+    `<nav class="so-pagination" aria-label="Guide sections">
+  <a href="#breadcrumbs" aria-label="Previous section">Previous</a>
+  <a href="#breadcrumbs" aria-label="Section 1">1</a>
+  <a href="#pagination" aria-label="Section 2" aria-current="location">2</a>
+  <a href="#accordion" aria-label="Section 3">3</a>
+  <a href="#accordion" aria-label="Next section">Next</a>
+</nav>`,
+  ],
+  [
+    'Navigation',
     'accordion',
     'Accordion',
     'A shared name limits the group to one open disclosure on supporting browsers. Remove the name to let readers open several at once.',
@@ -221,6 +279,7 @@ export const catalog = [
     <a href="playground.html">Playground</a>
   </div>
   <p data-so-empty hidden>No matches</p>
+  <footer><button data-so-close>Close</button></footer>
 </dialog>`,
     true,
   ],
@@ -281,6 +340,19 @@ export const catalog = [
 <aside data-tone="success"><strong>Published</strong> Your site is live.</aside>
 <aside data-tone="warning"><strong>Review</strong> Two fields need attention.</aside>
 <aside data-tone="danger"><strong>Offline</strong> Check your connection.</aside>`,
+  ],
+  [
+    'Feedback',
+    'loading',
+    'Loading states',
+    'Expose a plain status message for assistive technology. The decorative skeleton pulses briefly when motion is allowed. Remove it when content arrives.',
+    `<div role="status">
+  <span class="so-sr-only">Loading profile</span>
+  <div class="so-row" aria-hidden="true">
+    <span class="so-skeleton so-avatar"></span>
+    <div class="so-skeleton" style="width: 55%"></div>
+  </div>
+</div>`,
   ],
   [
     'Feedback',

@@ -11,7 +11,7 @@ function colorize(text, id) {
   if (!text || id === 'install') return escape(text);
   const language = ['bundler', 'esm'].includes(id)
     ? 'javascript'
-    : ['variables', 'cascade'].includes(id)
+    : ['variables', 'cascade-code'].includes(id)
       ? 'css'
       : 'xml';
   return hljs.highlight(text, { language }).value;

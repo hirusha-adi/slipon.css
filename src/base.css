@@ -19,6 +19,16 @@
   overflow-wrap: anywhere;
 }
 
+:where(nav, nav > ul, nav > ol, menu) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 :where(body > header, body > main, body > footer, body > nav, .so-container) {
   inline-size: 100%;
   max-inline-size: calc(var(--so-width) + 2 * var(--so-gutter));
@@ -38,16 +48,6 @@
   border-block-start: 1px solid var(--so-line);
   color: var(--so-muted);
   font-size: 0.875rem;
-}
-
-:where(nav, nav > ul, nav > ol, menu) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 :where(nav) {

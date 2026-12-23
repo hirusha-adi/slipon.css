@@ -143,6 +143,16 @@
     overflow-wrap: anywhere;
   }
 
+  :where(nav, nav > ul, nav > ol, menu) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   :where(body > header, body > main, body > footer, body > nav, .so-container) {
     inline-size: 100%;
     max-inline-size: calc(var(--so-width) + 2 * var(--so-gutter));
@@ -162,16 +172,6 @@
     border-block-start: 1px solid var(--so-line);
     color: var(--so-muted);
     font-size: 0.875rem;
-  }
-
-  :where(nav, nav > ul, nav > ol, menu) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   :where(nav) {
@@ -1250,6 +1250,100 @@
     border: 0;
   }
 
+  :where(.so-group) {
+    display: inline-flex;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  :where(.so-group > :is(button, .so-button)) {
+    min-inline-size: 0;
+    border-radius: 0;
+  }
+
+  :where(.so-group > :first-child) {
+    border-start-start-radius: var(--so-radius);
+    border-end-start-radius: var(--so-radius);
+  }
+
+  :where(.so-group > :last-child) {
+    border-start-end-radius: var(--so-radius);
+    border-end-end-radius: var(--so-radius);
+  }
+
+  :where(.so-group > .so-outline + .so-outline) {
+    margin-inline-start: -1px;
+  }
+
+  :where(.so-group > :focus-visible) {
+    z-index: 1;
+  }
+
+  :where(.so-breadcrumbs ol, .so-breadcrumbs li) {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  :where(.so-breadcrumbs li + li)::before {
+    content: '';
+    border-inline-end: 1px solid var(--so-muted);
+    border-block-start: 1px solid var(--so-muted);
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    transform: rotate(45deg);
+  }
+
+  :where(.so-breadcrumbs li + li:dir(rtl))::before {
+    transform: rotate(-45deg);
+  }
+
+  :where(.so-pagination) {
+    justify-content: flex-start;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  :where(.so-pagination a) {
+    min-inline-size: 2.25rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--so-radius);
+    text-align: center;
+  }
+
+  :where(.so-pagination a:hover) {
+    background: var(--so-soft);
+  }
+
+  :where(.so-pagination [aria-current]:not([aria-current='false'])) {
+    border-color: var(--so-border);
+    background: var(--so-surface);
+    box-shadow: var(--so-shadow);
+  }
+
+  :where(.so-skeleton) {
+    background: color-mix(in srgb, var(--so-muted) 18%, var(--so-surface));
+  }
+
+  :where(.so-skeleton:not(.so-avatar)) {
+    block-size: 0.95em;
+    border-radius: var(--so-radius);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.so-skeleton) {
+      animation: so-pulse 1.4s ease-in-out 3;
+    }
+  }
+
+  @keyframes so-pulse {
+    50% {
+      opacity: 0.46;
+    }
+  }
+
   /* Segmented tabs. The tab strip scrolls independently at high zoom. */
   :where([data-so-tabs]) {
     display: inline-flex;
@@ -1558,6 +1652,45 @@
 
     :where(.so-tooltip) {
       border: 1px solid CanvasText;
+    }
+  }
+
+  /* Horizontal slides snap natively, preserving vertical page scrolling. */
+  :where([data-so-track]) {
+    display: flex;
+    gap: var(--so-space);
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  :where([data-so-track] > *) {
+    flex: 0 0 100%;
+    min-inline-size: 0;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+
+  :where([data-so-track] + .so-row) {
+    margin-block-start: var(--so-space);
+    justify-content: space-between;
+  }
+
+  :where([data-so-count]) {
+    font-size: 0.875rem;
+    color: var(--so-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where([data-so-prev]:not([aria-controls]), [data-so-next]:not([aria-controls])) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-so-track]) {
+      scroll-behavior: smooth;
     }
   }
 

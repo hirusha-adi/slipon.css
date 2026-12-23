@@ -123,6 +123,9 @@ test.describe('progressive fallback', () => {
   test.use({ javaScriptEnabled: false });
   test('readers retain all panel content, standard tables and a native menu', async ({ page }) => {
     await expect(page.locator('[data-so-tabs]')).toBeHidden();
+    await expect(page.locator('[data-so-next]')).toBeHidden();
+    await expect(page.locator('[data-so-track]')).toHaveCSS('scroll-snap-type', 'x mandatory');
+    await expect(page.locator('[data-so-track] article:not([inert])')).toHaveCount(3);
     for (const id of ['#files', '#alerts', '#people']) await expect(page.locator(id)).toBeVisible();
     await expect(page.getByRole('columnheader')).toHaveCount(3);
     await expect(page.locator('table button')).toHaveCount(0);
@@ -192,4 +195,36 @@ test('enhance handles newly mounted controls and has no duplicate effect', async
   await expect(page.locator('.so-tooltip')).toHaveCount(2);
   await expect(page.locator('table button')).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Later' })).toHaveAccessibleDescription('New hint');
+});
+
+test('carousel syncs arrows, edge controls, native scrolling and resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const track = page.locator('[data-so-track]');
+  const count = page.locator('[data-so-count]');
+  const prev = page.locator('[data-so-prev]');
+  const next = page.locator('[data-so-next]');
+  await expect(track).toHaveCSS('scroll-behavior', 'auto');
+  await expect(prev).toBeDisabled();
+  await next.click();
+  await expect(count).toHaveText('2 / 3');
+  await page.setViewportSize({ width: 640, height: 720 });
+  await expect(track.locator('article').nth(1)).toBeInViewport({ ratio: 0.99 });
+  await track.press('ArrowRight');
+  await expect(next).toBeDisabled();
+  await expect(count).toHaveText('3 / 3');
+  await track.press('Home');
+  await expect(prev).toBeDisabled();
+  await track.evaluate((el) => {
+    el.dir = 'rtl';
+  });
+  await track.press('ArrowLeft');
+  await expect(count).toHaveText('2 / 3');
+  await track.evaluate((el) => (el.scrollLeft = -el.scrollWidth));
+  await expect(next).toBeDisabled();
+  await expect(track.locator('article').last()).toBeInViewport({ ratio: 0.99 });
+  await prev.click();
+  await expect(count).toHaveText('2 / 3');
+  await track.press('ArrowRight');
+  await expect(prev).toBeDisabled();
 });

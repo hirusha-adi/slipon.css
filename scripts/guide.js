@@ -78,7 +78,7 @@ export function docs({ version, bytes }) {
     `<p>Save the file alongside your HTML and link it directly. No remote fonts, requests, or runtime dependencies are added by the CSS.</p>
  <div class="so-row"><a class="so-button" href="dist/slipon.min.css" download>${icon('Download', 16)} Minified CSS</a><a class="so-button so-outline" href="dist/slipon.css" download>Readable CSS</a></div>
  ${snippet('<link rel="stylesheet" href="./slipon.min.css">', 'local')}`,
-    `<p>For keyboard tabs, command dialogs, menu positioning, sortable tables, tooltips, copy buttons and toast messages, load the ES module once. It scans for opt-in attributes on startup.</p>
+    `<p>For keyboard tabs, carousels, command dialogs, menu positioning, sortable tables, tooltips, copy buttons and toast messages, load the ES module once. It scans for opt-in attributes on startup.</p>
  ${snippet(`<script type="module" src="${cdn}slipon.min.js"></script>`, 'js-module')}
  <p>With a bundler, import the module once and call <code>enhance()</code> after mounting fresh markup. The module can also be <a href="dist/slipon.min.js" download>downloaded directly</a>.</p>
  ${snippet(
@@ -151,7 +151,7 @@ toast('Workspace ready');`,
   body > main { max-inline-size: none; }
   .toolbar { flex-direction: row; }
 }`,
-   'cascade',
+   'cascade-code',
  )}
  <p>SlipOn styles the document globally. Test pages that already assign layout to semantic elements. Inside a shadow root, load the stylesheet separately and set the theme on its container. For an isolated preview, use an iframe.</p>`,
     `<p>Visible focus rings, forced colors, reduced motion, RTL support and print rules are included. Preserve native focus order and provide names for controls, links, tables and dialogs.</p><p>Check text contrast after changing tokens, test with zoom and keyboard navigation, and announce errors in words. Disabled-looking links still need application logic to prevent activation.</p>`,

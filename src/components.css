@@ -308,3 +308,42 @@
     border: 1px solid CanvasText;
   }
 }
+
+/* Horizontal slides snap natively, preserving vertical page scrolling. */
+:where([data-so-track]) {
+  display: flex;
+  gap: var(--so-space);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+:where([data-so-track] > *) {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+:where([data-so-track] + .so-row) {
+  margin-block-start: var(--so-space);
+  justify-content: space-between;
+}
+
+:where([data-so-count]) {
+  font-size: 0.875rem;
+  color: var(--so-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-so-prev]:not([aria-controls]), [data-so-next]:not([aria-controls])) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-so-track]) {
+    scroll-behavior: smooth;
+  }
+}

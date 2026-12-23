@@ -133,15 +133,17 @@ Change foreground and background colors together and check contrast in both mode
 
 Use these when a page needs more information than its HTML conveys.
 
-| Purpose              | Classes or attributes                                                                                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Layout               | `.so-container`, `.so-stack`, `.so-row`, `.so-grid`                                                                                                                |
-| Content              | `.so-card`, `.so-avatar`, `.so-badge`, `.so-callout`, `.so-muted`                                                                                                  |
-| Feedback             | Set `data-tone` to `info`, `success`, `warning` or `danger` on an `aside`, badge or callout.                                                                       |
-| Buttons              | Add `.so-button` to a link. Modify buttons with `.so-secondary`, `.so-outline`, `.so-ghost`, `.so-danger` or `.so-small`.                                          |
-| Controls             | Use `role="switch"` on a checkbox. Buttons reflect `aria-pressed` and show a spinner for `aria-busy="true"`.                                                       |
-| Overflow             | Wrap a table in `.so-scroll` to keep native table layout inside a scrollable region. Give the region an accessible name and `tabindex="0"` for keyboard scrolling. |
-| Visually hidden text | `.so-sr-only` keeps text available to assistive technology and reveals focused controls.                                                                           |
+| Purpose               | Classes or attributes                                                                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Layout                | `.so-container`, `.so-stack`, `.so-row`, `.so-grid`                                                                                                                |
+| Content               | `.so-card`, `.so-avatar`, `.so-badge`, `.so-callout`, `.so-muted`                                                                                                  |
+| Groups and navigation | `.so-group` joins buttons, `.so-breadcrumbs` separates ordered paths and `.so-pagination` styles a row of page links.                                              |
+| Loading               | `.so-skeleton` shows a brief pulse unless reduced motion is preferred. Pair decorative bars with an accessible status.                                             |
+| Feedback              | Set `data-tone` to `info`, `success`, `warning` or `danger` on an `aside`, badge or callout.                                                                       |
+| Buttons               | Add `.so-button` to a link. Modify buttons with `.so-secondary`, `.so-outline`, `.so-ghost`, `.so-danger` or `.so-small`.                                          |
+| Controls              | Use `role="switch"` on a checkbox. Buttons reflect `aria-pressed` and show a spinner for `aria-busy="true"`.                                                       |
+| Overflow              | Wrap a table in `.so-scroll` to keep native table layout inside a scrollable region. Give the region an accessible name and `tabindex="0"` for keyboard scrolling. |
+| Visually hidden text  | `.so-sr-only` keeps text available to assistive technology and reveals focused controls.                                                                           |
 
 ## Optional JavaScript
 
@@ -167,14 +169,15 @@ Load the matching [JavaScript module](https://github.com/hirusha-adi/slipon.css/
 
 The [interaction guide](docs/enhancements.md) includes complete markup, keyboard behavior and fallback guidance. Use unique IDs without a leading `#` in target attributes.
 
-| Widget               | Entry points                                                                                               |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Dialog or drawer     | `data-so-open="id"`, `data-so-close`, optional `data-so-drawer` or `data-so-drawer="start"`                |
-| Tabs                 | `data-so-tabs` with buttons linked to panels by `aria-controls`                                            |
-| Action menu          | `data-so-menu` on a native popover linked with `popovertarget`                                             |
-| Command palette      | `data-so-command`, `data-so-results`, `data-so-keywords`, `data-so-empty`, optional `data-so-shortcut="k"` |
-| Sorting              | `data-so-sort` on a table, `data-so-type` on column headers, `data-so-value` on cells                      |
-| Tooltips and copying | `data-so-tooltip="Hint"` on a focusable control or `data-so-copy="id"` on a button                         |
+| Widget               | Entry points                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Dialog or drawer     | `data-so-open="id"`, `data-so-close`, optional `data-so-drawer` or `data-so-drawer="start"`                                    |
+| Tabs                 | `data-so-tabs` with buttons linked to panels by `aria-controls`                                                                |
+| Carousel             | `data-so-carousel` with a focusable `data-so-track`, `data-so-prev` and `data-so-next` controls, plus optional `data-so-count` |
+| Action menu          | `data-so-menu` on a native popover linked with `popovertarget`                                                                 |
+| Command palette      | `data-so-command`, `data-so-results`, `data-so-keywords`, `data-so-empty`, optional `data-so-shortcut="k"`                     |
+| Sorting              | `data-so-sort` on a table, `data-so-type` on column headers, `data-so-value` on cells                                          |
+| Tooltips and copying | `data-so-tooltip="Hint"` on a focusable control or `data-so-copy="id"` on a button                                             |
 
 The module supports server-side imports. Call its two exported functions in the browser.
 

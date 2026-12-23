@@ -1,6 +1,6 @@
 # Optional interactions
 
-SlipOn styles native elements with CSS alone. Add the small ES module once if you need tabs, keyboard menus, tooltips, a command palette, table sorting or clipboard actions. It only initializes controls that opt in.
+SlipOn styles native elements with CSS alone. Add the small ES module once if you need tabs, carousel controls, keyboard menus, tooltips, a command palette, table sorting or clipboard actions. It only initializes controls that opt in.
 
 ```html
 <link rel="stylesheet" href="./slipon.min.css" />
@@ -64,6 +64,38 @@ Give the tab strip an accessible label and each direct button one matching panel
 ```
 
 Left and Right move focus and selection together, skipping disabled tabs. They wrap and reverse in RTL. Home and End jump to the edges. For a vertical list, set `aria-orientation="vertical"` on the strip and use Up and Down. Tab moves from the active button to the panel when the panel follows the strip.
+
+## Carousel
+
+Each direct child of the track is one full-width slide. Use a labelled section and a focusable track. CSS scroll snapping works without the module. People can swipe or use the native scrollbar, and the page still scrolls vertically. Nothing advances automatically.
+
+```html
+<section data-so-carousel aria-label="Featured projects">
+  <div data-so-track tabindex="0" aria-label="Slides" role="group">
+    <article>
+      <h2>Atlas</h2>
+      <a href="/team">View contributors</a>
+    </article>
+    <article>
+      <h2>Beacon</h2>
+      <p>Open source analytics</p>
+    </article>
+    <article>
+      <h2>Harbor</h2>
+      <p>Manage your team</p>
+    </article>
+  </div>
+  <div class="so-row">
+    <button type="button" data-so-prev class="so-outline so-small">Previous</button>
+    <span data-so-count></span>
+    <button type="button" data-so-next class="so-outline so-small">Next</button>
+  </div>
+</section>
+```
+
+The module adds slide descriptions, marks offscreen slides inert and enables the optional previous and next buttons. The current position is announced through `data-so-count` if present. The controls stop at the edges. Arrow keys work when the track has focus and follow the writing direction. Home and End jump to the first and last slides. Scrolling respects reduced motion.
+
+Keep each slide fully available in source, use unique IDs, and give links and buttons descriptive names. Keep the controls outside the track. To replace the set of slides dynamically, mount a new carousel section and call `enhance(section)`.
 
 ## Action menus
 
