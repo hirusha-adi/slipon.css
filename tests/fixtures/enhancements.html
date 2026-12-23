@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Optional controls</title>
+    <link rel="stylesheet" href="/dist/slipon.css" />
+    <script type="module" src="/dist/slipon.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Workspace</h1>
+      <div data-so-tabs aria-label="Modes">
+        <button type="button" aria-controls="files">Files</button>
+        <button type="button" aria-controls="alerts" disabled>Alerts</button>
+        <button type="button" aria-controls="people">People</button>
+      </div>
+      <section id="files">No uploads</section>
+      <section id="alerts">Nothing new</section>
+      <section id="people">Two members</section>
+
+      <button type="button" data-so-open="search">Search</button>
+      <dialog id="search" aria-label="Find" data-so-command data-so-shortcut="k">
+        <input type="search" aria-label="Find a page" autofocus />
+        <div data-so-results>
+          <a href="#files" data-so-keywords="documents">View files</a>
+          <a href="#team" data-so-keywords="staff">View team</a>
+          <button type="button" data-so-open="drawer">Show menu</button>
+        </div>
+        <p data-so-empty hidden>No matches</p>
+      </dialog>
+      <button type="button" data-so-open="drawer">Preferences</button>
+      <dialog id="drawer" data-so-drawer aria-label="Preferences">
+        <button type="button" data-so-close>Done</button>
+      </dialog>
+      <button type="button" popovertarget="actions">Actions</button>
+      <div id="actions" popover data-so-menu="end">
+        <a href="#files">All files</a>
+        <button type="button" disabled>Unavailable</button>
+        <a href="#team">Team</a>
+      </div>
+
+      <button type="button" data-so-tooltip="Preview changes" aria-describedby="note">
+        Inspect
+      </button>
+      <span id="note" hidden>Current branch.</span>
+      <table data-so-sort id="team">
+        <caption>Team</caption>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th data-so-type="number">Score</th>
+            <th data-so-type="none">Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zoe</td>
+            <td data-so-value="13">13 points</td>
+            <td>Admin</td>
+          </tr>
+          <tr>
+            <td>Ann</td>
+            <td>2</td>
+            <td>User</td>
+          </tr>
+          <tr>
+            <td>Tim</td>
+            <td></td>
+            <td>Reviewer</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre id="snippet">File &lt;name&gt; &amp; path</pre>
+      <button type="button" data-so-copy="snippet">Copy</button>
+    </main>
+  </body>
+</html>
