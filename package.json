@@ -1,0 +1,70 @@
+{
+  "name": "slipon.css",
+  "version": "1.0.0",
+  "description": "A classless stylesheet for semantic HTML with six themes and optional accessible controls.",
+  "author": "Hirusha Adikari",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hirusha-adi/slipon.css.git"
+  },
+  "homepage": "https://hirusha-adi.github.io/slipon.css/",
+  "bugs": "https://github.com/hirusha-adi/slipon.css/issues",
+  "keywords": [
+    "css",
+    "classless",
+    "minimal",
+    "semantic",
+    "dark-mode",
+    "css-framework",
+    "themes",
+    "slipon"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "docs/enhancements.md",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/slipon.css",
+  "style": "./dist/slipon.css",
+  "unpkg": "dist/slipon.min.css",
+  "jsdelivr": "dist/slipon.min.css",
+  "exports": {
+    ".": "./dist/slipon.css",
+    "./slipon.css": "./dist/slipon.css",
+    "./slipon.min.css": "./dist/slipon.min.css",
+    "./js": "./dist/slipon.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/serve.js --watch",
+    "preview": "node scripts/serve.js",
+    "lint": "eslint . && stylelint 'src/*.css' 'site/*.css'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && playwright test",
+    "check": "npm run lint && npm run format:check && npm test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "lucide": "1.96.0",
+    "prettier": "3.10.3",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0"
+  }
+}

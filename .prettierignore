@@ -1,0 +1,7 @@
+dist
+_build
+node_modules
+playwright-report
+test-results
+package-lock.json
+*.svg
