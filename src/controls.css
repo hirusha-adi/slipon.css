@@ -1,0 +1,393 @@
+/* Native controls keep their platform affordances, including date pickers and search cancellation. */
+:where(form, .so-stack) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--so-space);
+  min-inline-size: 0;
+}
+
+:where(form) {
+  align-items: stretch;
+}
+
+:where(form > *, .so-stack > *, .so-grid > *, .so-row > *) {
+  margin-block: 0;
+  min-inline-size: 0;
+}
+
+:where(form > :is(button, input[type='submit'], input[type='reset'], input[type='button'])) {
+  align-self: start;
+}
+
+:where(fieldset) {
+  margin-inline: 0;
+  border-color: var(--so-border);
+  padding-block-start: var(--so-space);
+}
+
+:where(legend) {
+  padding-inline: 0.4rem;
+  font-weight: 600;
+}
+
+:where(fieldset > :is(label, input, select, textarea) + label, fieldset > div + div) {
+  margin-block-start: 0.8rem;
+}
+
+:where(label, legend) {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-weight: 550;
+}
+
+:where(label + :is(input, select, textarea)) {
+  margin-block-start: 0.375rem;
+}
+
+:where(form > label + :is(input, select, textarea)) {
+  margin-block-start: calc(0.375rem - var(--so-space));
+}
+
+:where(
+  label > :is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='hidden'])
+) {
+  display: block;
+  margin-block-start: 0.425rem;
+}
+
+:where(label:has(> input:is([type='checkbox'], [type='radio']))) {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  font-weight: 450;
+}
+
+:where(label small) {
+  font-weight: 400;
+  color: var(--so-muted);
+}
+
+:where(button, input, select, textarea, .so-button, [contenteditable='true']) {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: inherit;
+  max-inline-size: 100%;
+  margin-inline: 0;
+  transition:
+    background-color var(--so-speed) var(--so-ease),
+    border-color var(--so-speed) var(--so-ease),
+    color var(--so-speed) var(--so-ease),
+    box-shadow var(--so-speed) var(--so-ease);
+}
+
+:where(
+  input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='image'],
+    [type='range'],
+    [type='hidden'],
+    [type='submit'],
+    [type='reset'],
+    [type='button']
+  ),
+  select,
+  textarea,
+  [contenteditable='true']
+) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--so-control);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--so-radius);
+  background-color: var(--so-surface);
+  border: 1px solid var(--so-border);
+  color: var(--so-text);
+  box-shadow: var(--so-shadow);
+}
+
+:where(select, option, optgroup) {
+  color: var(--so-text);
+  background-color: var(--so-surface);
+}
+
+:where(select:not([multiple])) {
+  cursor: pointer;
+}
+
+:where(select[multiple], select[size]) {
+  padding: 0.25rem;
+}
+
+:where(option, optgroup) {
+  padding: 0.35em 0.5em;
+  border-radius: calc(0.65 * var(--so-radius));
+}
+
+:where(textarea) {
+  resize: vertical;
+  vertical-align: top;
+}
+
+:where(textarea:not([rows])) {
+  min-block-size: 6.25rem;
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--so-muted);
+  opacity: 1;
+}
+
+:where(input[type='file']) {
+  padding: 0.25rem;
+  color: var(--so-muted);
+  font-size: 0.875rem;
+}
+
+:where(input)::file-selector-button {
+  background: var(--so-soft);
+  border: 1px solid var(--so-line);
+  border-radius: calc(0.72 * var(--so-radius));
+  color: var(--so-text);
+  font: inherit;
+  font-weight: 550;
+  padding: 0.3rem 0.65rem;
+  margin-inline-end: 0.65rem;
+  cursor: pointer;
+}
+
+:where(input[type='color']) {
+  padding: 0.2rem;
+  inline-size: 4rem;
+  block-size: var(--so-control);
+  cursor: pointer;
+}
+
+:where(input[type='range'], progress, meter) {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+:where(input[type='range']) {
+  cursor: pointer;
+  margin: 0;
+  min-block-size: 1.5rem;
+}
+
+:where(input[type='image']) {
+  vertical-align: middle;
+}
+
+:where(input:is([type='checkbox'], [type='radio'])) {
+  flex: none;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  margin: 0;
+  vertical-align: -0.16em;
+  cursor: pointer;
+}
+
+:where(input[type='checkbox'][role='switch']) {
+  appearance: none;
+  inline-size: 2.25rem;
+  block-size: 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--so-muted) 80%, var(--so-surface));
+  padding: 0.125rem;
+}
+
+:where(input[type='checkbox'][role='switch'])::before {
+  content: '';
+  display: block;
+  block-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform var(--so-speed) var(--so-ease);
+}
+
+:where(input[type='checkbox'][role='switch']:checked) {
+  background: var(--so-primary);
+}
+
+:where(input[type='checkbox'][role='switch']:checked)::before {
+  transform: translateX(0.95rem);
+  background: var(--so-on-primary);
+}
+
+:where(input[type='checkbox'][role='switch']:checked:dir(rtl))::before {
+  transform: translateX(-0.95rem);
+}
+
+:where(progress) {
+  height: 0.5rem;
+  appearance: none;
+  background: var(--so-soft);
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+:where(progress)::-webkit-progress-bar {
+  background: var(--so-soft);
+}
+
+:where(progress)::-webkit-progress-value {
+  background: var(--so-primary);
+  border-radius: 1rem;
+}
+
+:where(progress)::-moz-progress-bar {
+  background: var(--so-primary);
+  border-radius: 1rem;
+}
+
+:where(progress:indeterminate) {
+  appearance: auto;
+  height: 1rem;
+}
+
+:where(input[readonly], textarea[readonly]) {
+  background-color: var(--so-soft);
+}
+
+:where(input, select, textarea, [contenteditable='true']):where(:hover:not(:disabled)) {
+  border-color: color-mix(in srgb, var(--so-muted) 45%, var(--so-border));
+}
+
+:where(input, select, textarea, [contenteditable='true']):where(:focus-visible) {
+  border-color: var(--so-accent);
+  outline: 2px solid var(--so-accent);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea):where(:user-invalid, [aria-invalid='true']) {
+  border-color: var(--so-danger);
+  outline-color: var(--so-danger);
+}
+
+:where(button, .so-button, input:is([type='button'], [type='submit'], [type='reset'])) {
+  --so-fill: var(--so-primary);
+  --so-ink: var(--so-on-primary);
+  --so-edge: transparent;
+
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: 0.5rem;
+  border: 1px solid var(--so-edge);
+  background-color: var(--so-fill);
+  color: var(--so-ink);
+  min-block-size: var(--so-control);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+  font-weight: 550;
+  line-height: 1.3;
+  box-shadow:
+    var(--so-shadow),
+    inset 0 1px 0 #ffffff12;
+  border-radius: var(--so-radius);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+:where(.so-secondary, input[type='reset']) {
+  --so-fill: var(--so-soft);
+  --so-ink: var(--so-text);
+
+  box-shadow: none;
+}
+
+:where(.so-outline) {
+  --so-edge: var(--so-border);
+  --so-fill: var(--so-surface);
+  --so-ink: var(--so-text);
+}
+
+:where(.so-ghost) {
+  --so-fill: transparent;
+  --so-ink: var(--so-text);
+
+  box-shadow: none;
+}
+
+:where(.so-danger) {
+  --so-fill: var(--so-danger);
+  --so-ink: light-dark(white, #2e0b0d);
+}
+
+:where(.so-small) {
+  min-block-size: 2rem;
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.7rem;
+}
+
+:where(button, .so-button, input:is([type='button'], [type='submit'], [type='reset'])):where(
+  :hover:not(:disabled, [aria-disabled='true'])
+) {
+  background-color: color-mix(in srgb, var(--so-fill), var(--so-ink) 9%);
+}
+
+:where(button, .so-button, input:is([type='button'], [type='submit'], [type='reset'])):where(
+  :active:not(:disabled),
+  [aria-pressed='true']
+) {
+  background-color: color-mix(in srgb, var(--so-fill), var(--so-ink) 14%);
+  box-shadow: inset 0 1px 2px #0002;
+}
+
+:where(button[aria-pressed='true']) {
+  outline: 1px solid var(--so-primary);
+  outline-offset: -1px;
+}
+
+:where(button, .so-button, input, select, textarea):where(:disabled, [aria-disabled='true']) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:where(button[aria-busy='true'], .so-button[aria-busy='true']) {
+  cursor: progress;
+}
+
+:where(button[aria-busy='true'], .so-button[aria-busy='true'])::before {
+  content: '';
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button[aria-busy='true'], .so-button[aria-busy='true'])::before {
+    animation: so-spin 0.7s linear infinite;
+  }
+}
+
+@keyframes so-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (pointer: coarse) {
+  :where(input, select, textarea, [contenteditable='true']) {
+    font-size: 1rem;
+  }
+
+  :where(button, .so-button, input:is([type='button'], [type='submit'], [type='reset'])) {
+    min-block-size: 2.75rem;
+  }
+}

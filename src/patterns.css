@@ -1,0 +1,219 @@
+/* Tables default to a local scroll container. .so-scroll allows native table
+   display and sticky cells when authors can supply their own labelled wrapper. */
+:where(table) {
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  overflow: auto;
+  border-spacing: 0;
+  border: 1px solid var(--so-line);
+  border-radius: var(--so-radius);
+  font-size: 0.90625rem;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(caption) {
+  padding: 0.6rem 0.85rem;
+  text-align: start;
+}
+
+:where(th, td) {
+  padding: 0.675rem 0.95rem;
+  text-align: start;
+  vertical-align: middle;
+  border-block-end: 1px solid var(--so-line);
+}
+
+:where(th) {
+  overflow-wrap: normal;
+}
+
+:where(th, tfoot) {
+  font-weight: 600;
+}
+
+:where(thead, tfoot) {
+  background: var(--so-soft);
+  font-size: 0.875rem;
+}
+
+:where(tbody:last-child tr:last-child, tfoot tr:last-child, table > tr:last-child)
+  > :where(td, th) {
+  border-block-end: 0;
+}
+
+:where(tbody tr:hover) {
+  background: color-mix(in srgb, var(--so-soft) 70%, transparent);
+}
+
+:where(.so-scroll) {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+:where(.so-scroll table) {
+  display: table;
+  inline-size: 100%;
+}
+
+:where(details) {
+  border: 1px solid var(--so-line);
+  border-radius: var(--so-radius);
+  background: var(--so-surface);
+  padding-inline: var(--so-space);
+}
+
+:where(summary) {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+  cursor: pointer;
+  font-weight: 550;
+  list-style: none;
+  line-height: 1.45;
+}
+
+:where(summary)::-webkit-details-marker {
+  display: none;
+}
+
+:where(summary)::after {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex: none;
+  border-inline-end: 1.5px solid currentcolor;
+  border-block-end: 1.5px solid currentcolor;
+  transform: translateY(-0.1rem) rotate(45deg);
+  transition: transform var(--so-speed) var(--so-ease);
+}
+
+:where(summary:dir(rtl))::after {
+  transform: translateY(-0.1rem) rotate(-45deg);
+}
+
+:where(details[open]) {
+  padding-block-end: var(--so-space);
+}
+
+:where(details[open] > summary)::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+
+:where(details[open] > summary:dir(rtl))::after {
+  transform: translateY(0.12rem) rotate(-225deg);
+}
+
+:where(dialog, [popover]) {
+  margin: auto;
+  inline-size: min(28rem, 100% - 2rem);
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  box-shadow: var(--so-elevated);
+}
+
+:where(dialog)::backdrop {
+  background: #10101466;
+  backdrop-filter: blur(3px);
+}
+
+:where(dialog footer, dialog menu) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+:where([popover]) {
+  inline-size: fit-content;
+  padding: var(--so-space);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(dialog[open], :popover-open) {
+    animation: so-in var(--so-speed) var(--so-ease);
+  }
+}
+
+@keyframes so-in {
+  from {
+    opacity: 0;
+    translate: 0 0.25rem;
+  }
+}
+
+:where(.so-row) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(0.75 * var(--so-space));
+}
+
+:where(.so-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--so-space);
+}
+
+:where(.so-badge) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  background: var(--so-soft);
+  color: var(--so-text);
+  padding: 0.21em 0.55em;
+  font-weight: 550;
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  border-radius: calc(0.75 * var(--so-radius));
+  vertical-align: middle;
+}
+
+:where([data-tone='success']) {
+  --so-tone: var(--so-success);
+}
+
+:where([data-tone='warning']) {
+  --so-tone: var(--so-warning);
+}
+
+:where([data-tone='danger']) {
+  --so-tone: var(--so-danger);
+}
+
+:where([data-tone='info']) {
+  --so-tone: var(--so-accent);
+}
+
+:where(.so-callout, .so-badge, aside):where([data-tone]) {
+  background: color-mix(in srgb, var(--so-tone) 8%, var(--so-surface));
+  color: var(--so-tone);
+}
+
+:where(.so-avatar) {
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--so-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+:where(.so-sr-only:not(:focus, :active)) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

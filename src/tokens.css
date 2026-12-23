@@ -1,0 +1,121 @@
+/* Palette pairs resolve at the element that consumes them. A locally forced
+   color-scheme therefore also works inside an automatically themed document. */
+:where(:root) {
+  color-scheme: light dark;
+
+  --so-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --so-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --so-width: 72rem;
+  --so-gutter: clamp(1rem, 4vw, 2.5rem);
+  --so-space: 1rem;
+  --so-radius: 0.5rem;
+  --so-control: 2.5rem;
+  --so-speed: 150ms;
+  --so-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --so-shadow: 0 1px 2px #0000000a, 0 2px 5px #00000004;
+  --so-elevated: 0 1px 3px #00000012, 0 4px 10px -3px #00000014, 0 18px 44px -12px #00000026;
+  --so-danger: light-dark(#b42324, #ff999a);
+  --so-success: light-dark(#087443, #64dcad);
+  --so-warning: light-dark(#8d5200, #f5c779);
+}
+
+:where(:root, [data-theme='neutral']) {
+  --so-bg: light-dark(#fff, #111112);
+  --so-surface: light-dark(#fff, #1a1a1c);
+  --so-soft: light-dark(#f5f5f5, #272729);
+  --so-text: light-dark(#19191b, #f5f5f6);
+  --so-muted: light-dark(#626267, #b1b1b8);
+  --so-line: light-dark(#e5e5e7, #343437);
+  --so-border: light-dark(#cfcfd3, #55555b);
+  --so-primary: light-dark(#1b1b1d, #f5f5f6);
+  --so-on-primary: light-dark(#fff, #171719);
+  --so-accent: light-dark(#3e4abe, #b1bcff);
+}
+
+:where([data-theme='cobalt']) {
+  --so-bg: light-dark(#f8fafe, #0c1220);
+  --so-surface: light-dark(#fff, #131d30);
+  --so-soft: light-dark(#edf2fc, #1d2b45);
+  --so-text: light-dark(#101d37, #f0f6ff);
+  --so-muted: light-dark(#52617b, #aabbd9);
+  --so-line: light-dark(#dce3ef, #283754);
+  --so-border: light-dark(#becbe1, #455b7b);
+  --so-primary: light-dark(#244fd6, #95b6ff);
+  --so-on-primary: light-dark(#fff, #081a49);
+  --so-accent: light-dark(#1c46bf, #99bdff);
+}
+
+:where([data-theme='grove']) {
+  --so-bg: light-dark(#f7faf7, #0c1613);
+  --so-surface: light-dark(#fff, #14221e);
+  --so-soft: light-dark(#eaf3ee, #1e342c);
+  --so-text: light-dark(#162b22, #ebf6ee);
+  --so-muted: light-dark(#486558, #a1c0b2);
+  --so-line: light-dark(#d7e5dc, #294338);
+  --so-border: light-dark(#b4c9be, #486459);
+  --so-primary: light-dark(#126047, #84dfb9);
+  --so-on-primary: light-dark(#fff, #0c2a1c);
+  --so-accent: light-dark(#116344, #88e4bb);
+}
+
+:where([data-theme='iris']) {
+  --so-bg: light-dark(#faf9ff, #15111f);
+  --so-surface: light-dark(#fff, #201b2d);
+  --so-soft: light-dark(#f0edfc, #302542);
+  --so-text: light-dark(#261c3a, #f8f4ff);
+  --so-muted: light-dark(#65577f, #bfb1d9);
+  --so-line: light-dark(#e3def2, #3c334e);
+  --so-border: light-dark(#cdc3e3, #625178);
+  --so-primary: light-dark(#6441bc, #c3abff);
+  --so-on-primary: light-dark(#fff, #210e4b);
+  --so-accent: light-dark(#6339b5, #c9b2ff);
+}
+
+:where([data-theme='ember']) {
+  --so-bg: light-dark(#fffbf9, #1a1210);
+  --so-surface: light-dark(#fff, #261916);
+  --so-soft: light-dark(#fdf0e9, #3b251d);
+  --so-text: light-dark(#311c15, #fff4ed);
+  --so-muted: light-dark(#75594e, #d4b4a8);
+  --so-line: light-dark(#f0dfd6, #4a2e26);
+  --so-border: light-dark(#dbc2b6, #765044);
+  --so-primary: light-dark(#b83610, #ff9a70);
+  --so-on-primary: light-dark(#fff, #361206);
+  --so-accent: light-dark(#ae3610, #ffa17e);
+}
+
+:where([data-theme='sand']) {
+  --so-bg: light-dark(#f8f6f0, #1c1a14);
+  --so-surface: light-dark(#fffef9, #26241b);
+  --so-soft: light-dark(#edeae0, #363326);
+  --so-text: light-dark(#2b281e, #faf7e9);
+  --so-muted: light-dark(#6a634f, #c6bea8);
+  --so-line: light-dark(#e5e0d2, #494231);
+  --so-border: light-dark(#d1c7ad, #6a614c);
+  --so-primary: light-dark(#564324, #ead294);
+  --so-on-primary: light-dark(#fff, #2d210d);
+  --so-accent: light-dark(#80531c, #f2ce88);
+}
+
+:where([data-mode='dark']) {
+  color-scheme: dark;
+}
+
+:where([data-mode='light']) {
+  color-scheme: light;
+}
+
+:where([data-mode='auto']) {
+  color-scheme: light dark;
+}
+
+:where([data-density='compact']) {
+  --so-space: 0.75rem;
+  --so-control: 2.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(:root) {
+    --so-speed: 0s;
+  }
+}

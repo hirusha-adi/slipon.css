@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base target="_self" />
+    <title>Field notebook • Native HTML</title>
+    <!-- A site rule deliberately loaded first, with zero specificity. -->
+    <style>
+      :where(#existing) {
+        background-color: rgb(11 51 79);
+        border-radius: 0;
+        color: white;
+      }
+    </style>
+    <link rel="stylesheet" href="/dist/slipon.css" />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Notebook">
+        <a href="#report" aria-current="page">Field notes</a>
+        <a href="#counts">Counts</a>
+        <a href="#form">New entry</a>
+        <a href="#media">Media</a>
+      </nav>
+      <hgroup>
+        <h1>Wetlands journal</h1>
+        <p>Coastal bird survey, spring 2026</p>
+      </hgroup>
+      <noscript><p id="offline">The notebook works without scripts.</p></noscript>
+      <search aria-label="Notebook search">
+        <form method="get">
+          <label for="query">Find a species</label>
+          <input type="search" id="query" name="species" list="species" />
+          <datalist id="species">
+            <option value="Avocet"></option>
+            <option value="Grebe"></option>
+          </datalist>
+          <button type="submit">Search</button>
+        </form>
+      </search>
+    </header>
+    <main>
+      <article id="report">
+        <header>
+          <h2>First light at the lagoon</h2>
+          <time datetime="2026-09-18">18 September</time>
+        </header>
+        <p id="opening">
+          A
+          <dfn>roost</dfn>
+          is a place where birds rest. We found
+          <strong>three</strong>
+          near the
+          <abbr title="Northwest">NW</abbr>
+          gate.
+          <i>Ardea alba</i>
+          was
+          <em>especially</em>
+          active. The flock moved
+          <mark>east</mark>
+          before dawn. The
+          <b>survey</b>
+          ends on
+          <s>Monday</s>
+          Tuesday.
+        </p>
+        <p>
+          Correction to
+          <cite>Daily observations</cite>
+          . The recorder heard
+          <q>a brief whistle</q>
+          at
+          <del>six</del>
+          <ins>seven</ins>
+          . The field notes spell it
+          <u>whistel</u>
+          .
+        </p>
+        <blockquote><p>Listen for a second call before moving.</p></blockquote>
+        <p>
+          The
+          <span>trail signs</span>
+          include
+          <ruby lang="ja">
+            鳥
+            <rp>(</rp>
+            <rt>とり</rt>
+            <rp>)</rp>
+          </ruby>
+          . Observer
+          <bdi lang="ar">فاطمة</bdi>
+          recorded the mirrored marker
+          <bdo dir="rtl">123</bdo>
+          .
+        </p>
+        <h3>Method</h3>
+        <ol>
+          <li>Check access.</li>
+          <li>
+            Count the flock.
+            <ul>
+              <li>Record pairs separately.</li>
+              <li>Note juveniles.</li>
+            </ul>
+          </li>
+        </ol>
+        <h4>Equipment</h4>
+        <dl>
+          <dt>Lens</dt>
+          <dd>300 mm</dd>
+          <dt>Site</dt>
+          <dd><data value="N2">North bank</data></dd>
+        </dl>
+        <h5>Sampling interval</h5>
+        <p>
+          Use
+          <var>n</var>
+          samples per km
+          <sup>2</sup>
+          and track H
+          <sub>2</sub>
+          O levels.
+          <math aria-label="n equals 4">
+            <mi>n</mi>
+            <mo>=</mo>
+            <mn>4</mn>
+          </math>
+        </p>
+        <h6>Recorder commands</h6>
+        <p>
+          Press
+          <kbd>Enter</kbd>
+          after
+          <code>count</code>
+          . Expect
+          <samp>Ready</samp>
+          .
+        </p>
+        <pre
+          id="source"
+        ><code>survey export --filename "coastal-survey-26-observations-field-notes-east-bank-at-first-light-with-exact-coordinates.csv"
+survey verify</code></pre>
+        <p>
+          Identifier
+          <code>
+            northbank
+            <wbr />
+            2026
+            <wbr />
+            session
+            <wbr />
+            18092026
+          </code>
+        </p>
+        <footer><small>Recorded by the morning crew.</small></footer>
+      </article>
+      <aside>
+        <details id="access">
+          <summary>Access instructions</summary>
+          <p id="route">Take the upper boardwalk at high tide.</p>
+        </details>
+      </aside>
+      <hr />
+      <section id="counts">
+        <h2>Survey results</h2>
+        <table>
+          <caption>Birds counted per station</caption>
+          <colgroup>
+            <col />
+            <col span="7" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Station</th>
+              <th scope="col">Egret</th>
+              <th scope="col">Ibis</th>
+              <th scope="col">Avocet</th>
+              <th scope="col">Grebe</th>
+              <th scope="col">Plover</th>
+              <th scope="col">Duck</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">North</th>
+              <td>3</td>
+              <td>14</td>
+              <td>1</td>
+              <td>9</td>
+              <td>2</td>
+              <td>20</td>
+              <td>49</td>
+            </tr>
+            <tr>
+              <th scope="row">South</th>
+              <td>4</td>
+              <td>10</td>
+              <td>2</td>
+              <td>5</td>
+              <td>3</td>
+              <td>30</td>
+              <td>54</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="7">All stations</th>
+              <td id="total">103</td>
+            </tr>
+          </tfoot>
+        </table>
+        <label for="tide">Tide</label>
+        <meter id="tide" min="0" max="100" low="30" high="70" optimum="80" value="65">65%</meter>
+        <label for="review">Review progress</label>
+        <progress id="review" value="2" max="5">40%</progress>
+        <progress aria-label="Synchronizing"></progress>
+      </section>
+      <section>
+        <h2>Record a sighting</h2>
+        <form id="form" method="get">
+          <input type="hidden" name="area" value="lagoon" />
+          <fieldset>
+            <legend>Observer</legend>
+            <label for="observer">Your name</label>
+            <input type="text" name="observer" id="observer" autocomplete="name" required />
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" autocomplete="email" required />
+            <label>
+              Phone
+              <input type="tel" autocomplete="tel" placeholder="Optional" />
+            </label>
+            <label>
+              Photograph link
+              <input type="url" />
+            </label>
+            <label>
+              Private access code
+              <input type="password" autocomplete="current-password" />
+            </label>
+            <label>
+              Recorder
+              <input value="Station 2" name="device" readonly />
+            </label>
+            <label>
+              Team
+              <input name="team" value="Morning" disabled />
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Time</legend>
+            <label>
+              Day
+              <input type="date" />
+            </label>
+            <label>
+              Start
+              <input type="time" />
+            </label>
+            <label>
+              End
+              <input type="datetime-local" />
+            </label>
+            <label>
+              Survey month
+              <input type="month" />
+            </label>
+            <label>
+              Week
+              <input type="week" />
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Conditions</legend>
+            <label>
+              <input type="checkbox" id="wind" name="wind" value="strong" />
+              Strong wind
+            </label>
+            <label>
+              <input type="radio" name="sky" value="clear" checked />
+              Clear
+            </label>
+            <label>
+              <input type="radio" name="sky" value="cloudy" />
+              Cloudy
+            </label>
+            <label>
+              Range in metres
+              <input type="number" min="0" value="10" />
+            </label>
+            <label>
+              Confidence
+              <input type="range" min="0" max="10" value="7" />
+            </label>
+            <label>
+              Marker
+              <input type="color" value="#13568a" />
+            </label>
+            <label>
+              Station
+              <select name="station">
+                <optgroup label="Lagoon">
+                  <option>North</option>
+                  <option>South</option>
+                </optgroup>
+                <option disabled>Inlet</option>
+              </select>
+            </label>
+            <label>
+              Habitat
+              <select multiple name="habitat">
+                <option>Marsh</option>
+                <option>Salt flats</option>
+                <option>Sand</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea rows="3" name="notes"></textarea>
+            </label>
+            <label>
+              Attach recording
+              <input type="file" accept="audio/*" />
+            </label>
+            <output aria-label="Station number">2</output>
+          </fieldset>
+          <fieldset disabled>
+            <legend>Staff only</legend>
+            <label>
+              Version
+              <input name="version" value="3" />
+            </label>
+            <button type="button">Approve</button>
+          </fieldset>
+          <input type="button" value="Archive" disabled />
+          <input
+            type="image"
+            alt="Submit sighting"
+            width="24"
+            height="24"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12l6 6L21 6' stroke='green' fill='none'/%3E%3C/svg%3E"
+          />
+          <input type="reset" value="Reset" />
+          <input type="submit" value="Record" />
+        </form>
+      </section>
+      <section id="scope">
+        <h2>Notebook tools</h2>
+        <menu>
+          <li><button type="button" id="existing" popovertarget="help">Shortcuts</button></li>
+        </menu>
+        <div id="help" popover>
+          Press
+          <kbd>Esc</kbd>
+          to close.
+        </div>
+        <dialog aria-labelledby="confirm">
+          <h3 id="confirm">Finish the survey?</h3>
+          <form method="dialog"><button value="done">Done</button></form>
+        </dialog>
+        <button type="button" hidden>Hidden action</button>
+        <article hidden>Hidden report</article>
+      </section>
+      <section id="media">
+        <h2>Recording equipment</h2>
+        <figure>
+          <picture>
+            <source
+              type="image/svg+xml"
+              srcset="
+                data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20100'%3E%3Cpath%20d='M0%2050H1000'%20stroke='gray'/%3E%3C/svg%3E
+              "
+            />
+            <img
+              alt="Horizon"
+              width="1000"
+              height="100"
+              usemap="#stations"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100'%3E%3C/svg%3E"
+            />
+          </picture>
+          <map name="stations"><area shape="default" alt="Stations" href="#counts" /></map>
+          <figcaption>View from the bank</figcaption>
+        </figure>
+        <audio aria-label="Recorder" controls preload="none"></audio>
+        <video
+          aria-label="Trail camera"
+          controls
+          muted
+          playsinline
+          width="800"
+          height="240"
+          preload="none"
+        >
+          <track kind="captions" srclang="en" label="English" src="data:text/vtt,WEBVTT%0A%0A" />
+        </video>
+        <canvas aria-label="Sound levels" width="840" height="80">Sound levels</canvas>
+        <svg viewBox="0 0 60 12" width="60" height="12" aria-label="Gauge" role="img">
+          <path d="M0 6h60" stroke="currentColor" />
+        </svg>
+        <iframe title="Log" width="760" srcdoc="<p>Session complete.</p>"></iframe>
+        <object
+          data="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          type="image/svg+xml"
+          width="680"
+          height="40"
+          aria-label="Compass"
+        >
+          Compass
+        </object>
+        <embed
+          title="Scale"
+          type="image/svg+xml"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          width="900"
+          height="40"
+        />
+      </section>
+    </main>
+    <footer>
+      <address>
+        Survey office
+        <br />
+        <a href="mailto:survey@example.org">survey@example.org</a>
+      </address>
+    </footer>
+    <template id="entry">
+      <slot name="title">Entry</slot>
+      <select aria-label="Priority">
+        <button type="button"><selectedcontent></selectedcontent></button>
+        <option>Standard</option>
+      </select>
+    </template>
+    <script type="application/json">
+      { "survey": "lagoon" }
+    </script>
+  </body>
+</html>

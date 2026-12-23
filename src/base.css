@@ -1,0 +1,408 @@
+/* Do not put a grid, overflow clipping or a width limit on the host body. */
+:where(*),
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+:where(:root, [data-mode], [data-theme]) {
+  background-color: var(--so-bg);
+  color: var(--so-text);
+  accent-color: var(--so-primary);
+}
+
+:where(body) {
+  margin: 0;
+  font: 400 1rem/1.6 var(--so-font);
+  font-kerning: normal;
+  text-size-adjust: 100%;
+  overflow-wrap: anywhere;
+}
+
+:where(body > header, body > main, body > footer, body > nav, .so-container) {
+  inline-size: 100%;
+  max-inline-size: calc(var(--so-width) + 2 * var(--so-gutter));
+  padding: var(--so-gutter);
+  margin-inline: auto;
+}
+
+:where(body > header, body > footer, body > nav) {
+  padding-block: 1.25rem;
+}
+
+:where(body > header, body > nav) {
+  border-block-end: 1px solid var(--so-line);
+}
+
+:where(body > footer) {
+  border-block-start: 1px solid var(--so-line);
+  color: var(--so-muted);
+  font-size: 0.875rem;
+}
+
+:where(
+  body:not(:has(> main, > header, > nav, > footer))
+    > :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      ul,
+      ol,
+      dl,
+      form,
+      fieldset,
+      blockquote,
+      pre,
+      article,
+      section,
+      aside,
+      details,
+      figure,
+      hr,
+      address,
+      search,
+      table
+    )
+) {
+  max-inline-size: min(var(--so-width), 100% - 2 * var(--so-gutter));
+  margin-inline: auto;
+}
+
+:where(body > :is(h1, article, form, section, p, fieldset):first-child) {
+  margin-block-start: var(--so-gutter);
+}
+
+:where(nav, nav > ul, nav > ol, menu) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(nav) {
+  justify-content: space-between;
+  font-size: 0.925rem;
+}
+
+:where(nav li, menu li) {
+  margin: 0;
+}
+
+:where(nav a) {
+  color: var(--so-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+:where(nav a:hover, nav [aria-current]:not([aria-current='false'])) {
+  color: var(--so-text);
+}
+
+:where(article, .so-card, fieldset, dialog, [popover]) {
+  padding: calc(1.4 * var(--so-space));
+  background: var(--so-surface);
+  color: var(--so-text);
+  border-radius: calc(1.6 * var(--so-radius));
+  border: 1px solid var(--so-line);
+  box-shadow: var(--so-shadow);
+  min-inline-size: 0;
+}
+
+:where(
+  article,
+  aside,
+  details,
+  fieldset,
+  form,
+  figure,
+  blockquote,
+  pre,
+  dl,
+  ol,
+  ul,
+  p,
+  table,
+  address,
+  hgroup,
+  search,
+  .so-card
+) {
+  margin: 0 0 var(--so-space);
+}
+
+:where(article > header, article > footer) {
+  margin-block: 0 var(--so-space);
+}
+
+:where(article > footer) {
+  margin-block-start: var(--so-space);
+  padding-block-start: var(--so-space);
+  border-block-start: 1px solid var(--so-line);
+}
+
+:where(aside, .so-callout) {
+  border-radius: var(--so-radius);
+  background: var(--so-soft);
+  padding: var(--so-space);
+  color: var(--so-text);
+  font-size: 0.9375rem;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.45em 0.55em;
+  line-height: 1.18;
+  letter-spacing: -0.027em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  letter-spacing: -0.045em;
+}
+
+:where(h2) {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+:where(h3) {
+  font-size: 1.375rem;
+}
+
+:where(h4) {
+  font-size: 1.125rem;
+}
+
+:where(h5) {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+:where(h6) {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+
+:where(hgroup > p, figcaption, caption, .so-muted) {
+  color: var(--so-muted);
+}
+
+:where(hgroup > :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-end: 0.25em;
+}
+
+:where(h1, h2, h3, h4, h5, h6):where(:first-child) {
+  margin-block-start: 0;
+}
+
+:where(
+    article,
+    aside,
+    header,
+    main,
+    nav,
+    section,
+    footer,
+    div,
+    figure,
+    dialog,
+    [popover],
+    blockquote,
+    details,
+    fieldset,
+    form,
+    li,
+    dd,
+    hgroup
+  )
+  > :where(:last-child) {
+  margin-block-end: 0;
+}
+
+:where(hr) {
+  border: 0;
+  border-block-start: 1px solid var(--so-line);
+  margin-block: calc(1.75 * var(--so-space));
+}
+
+:where(a) {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.07em;
+  transition:
+    color var(--so-speed) var(--so-ease),
+    text-decoration-color var(--so-speed);
+}
+
+:where(a:not(nav a)) {
+  color: var(--so-accent);
+}
+
+:where(a:hover) {
+  text-decoration-thickness: 0.12em;
+}
+
+:where(b, strong, dt) {
+  font-weight: 650;
+}
+
+:where(small, figcaption, caption) {
+  font-size: 0.875em;
+}
+
+:where(s, del) {
+  color: var(--so-muted);
+}
+
+:where(ins) {
+  color: var(--so-success);
+  text-underline-offset: 0.15em;
+}
+
+:where(mark) {
+  background: light-dark(#fff0b5, #664a11);
+  color: inherit;
+  padding: 0.03em 0.18em;
+  border-radius: 0.2em;
+}
+
+:where(abbr[title], dfn[title]) {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.17em;
+}
+
+:where(address) {
+  font-style: normal;
+}
+
+:where(sub, sup) {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+:where(rt) {
+  font-size: 0.65em;
+}
+
+:where(time, data, output) {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(ul, ol):where(:not(nav > ul, nav > ol)) {
+  padding-inline-start: 1.5em;
+}
+
+:where(li + li):where(:not(nav li, menu li)) {
+  margin-block-start: 0.25em;
+}
+
+:where(li)::marker {
+  color: var(--so-muted);
+}
+
+:where(dd) {
+  margin: 0.125rem 0 0.75rem;
+  color: var(--so-muted);
+}
+
+:where(blockquote) {
+  padding: 0.3em 0 0.3em 1.2em;
+  padding-inline: 1.2em 0;
+  border-inline-start: 0.2rem solid var(--so-border);
+  font-size: 1.0625rem;
+}
+
+:where(blockquote footer, blockquote cite) {
+  font-size: 0.875rem;
+  color: var(--so-muted);
+}
+
+:where(code, pre, samp, kbd) {
+  font-family: var(--so-mono);
+  font-size: 0.885em;
+  font-variant-ligatures: none;
+}
+
+:where(code, samp, kbd) {
+  background: var(--so-soft);
+  border-radius: calc(0.55 * var(--so-radius));
+  padding: 0.15em 0.35em;
+}
+
+:where(kbd) {
+  border: 1px solid var(--so-line);
+  box-shadow: 0 1px 0 var(--so-border);
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+:where(pre) {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: var(--so-space);
+  border-radius: var(--so-radius);
+  background: var(--so-soft);
+  tab-size: 2;
+  line-height: 1.65;
+  text-align: start;
+}
+
+:where(pre code, pre samp, kbd kbd) {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  box-shadow: none;
+}
+
+:where(img, video, svg, canvas, object, embed, iframe, audio, picture, map, math) {
+  max-inline-size: 100%;
+}
+
+:where(img, video, canvas) {
+  block-size: auto;
+}
+
+:where(figure > img, figure > video, figure > picture > img, iframe) {
+  display: block;
+  border: 0;
+  border-radius: var(--so-radius);
+}
+
+:where(figcaption) {
+  margin-block-start: 0.625rem;
+}
+
+:where(math[display='block']) {
+  overflow-x: auto;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--so-accent);
+  outline-offset: 3px;
+}
+
+:where([id]) {
+  scroll-margin-block-start: 1.25rem;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--so-accent) 21%, transparent);
+  color: inherit;
+}
+
+:where(hgroup > p + :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-start: 0.25em;
+}
+
+:where(nav > ul, nav > ol) {
+  margin: 0;
+}

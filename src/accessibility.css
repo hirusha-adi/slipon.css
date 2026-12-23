@@ -1,0 +1,93 @@
+@media (prefers-contrast: more) {
+  :where(:root, [data-theme], [data-mode]) {
+    --so-border: var(--so-text);
+    --so-line: var(--so-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  :where(button, .so-button, input, select, textarea, dialog, [popover]) {
+    border-color: ButtonText;
+  }
+
+  :where(input[type='checkbox'][role='switch']) {
+    appearance: auto;
+  }
+
+  :where(input[type='checkbox'][role='switch'])::before {
+    display: none;
+  }
+
+  :where(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  :where([aria-selected='true'], [aria-pressed='true']) {
+    outline: 2px solid Highlight;
+  }
+
+  :where(button:disabled, input:disabled, select:disabled, .so-button[aria-disabled='true']) {
+    opacity: 1;
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+@media print {
+  :where(:root, [data-mode], [data-theme]) {
+    color-scheme: light;
+
+    --so-text: black;
+    --so-muted: #333;
+    --so-bg: white;
+    --so-surface: white;
+    --so-line: #aaa;
+    --so-accent: black;
+    --so-gutter: 0rem;
+    --so-shadow: none;
+    --so-elevated: none;
+  }
+
+  :where(body) {
+    font-size: 11pt;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, summary) {
+    break-after: avoid;
+  }
+
+  :where(figure, blockquote, tr, fieldset) {
+    break-inside: avoid;
+  }
+
+  :where(article) {
+    padding: 0;
+    border: none;
+  }
+
+  :where(pre) {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+
+  :where(table) {
+    display: table;
+    inline-size: 100%;
+    table-layout: fixed;
+    overflow: visible;
+  }
+
+  :where(th, td) {
+    white-space: normal;
+    padding: 0.35em;
+  }
+
+  :where(dialog, [popover], [data-so-toasts]) {
+    display: none;
+  }
+}
+
+:where([hidden]:not([hidden='until-found'])) {
+  display: none;
+}
