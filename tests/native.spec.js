@@ -237,3 +237,88 @@ test('print keeps the report and results legible on white paper in dark mode', a
   });
   expect(1.05 / (luminance(text) + 0.05)).toBeGreaterThanOrEqual(4.5);
 });
+
+test('unwrapped pages retain shared gutters, inline text and separate checkbox labels', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.locator('body').evaluate((body) => {
+    body.innerHTML = `<h1>Notebook</h1><p>Recent sightings</p><article>Three egrets</article>
+      <pre><code>survey verify</code></pre>
+      <details><summary>Compare <strong>reports</strong> here</summary>Counts</details>
+      <form><label for="observer">Name</label><input id="observer">
+        <input id="news" type="checkbox"><label for="news">Email updates</label>
+        <label><input type="checkbox">Read <a href="#more">the details</a> first</label>
+        <button type="button" aria-pressed="true">Subscribed</button></form>
+      <table><tr><td>Long observation</td><td>5</td></tr></table>`;
+  });
+  for (const dir of ['ltr', 'rtl']) {
+    const edges = await page.evaluate((direction) => {
+      const root = document.documentElement;
+      root.dir = direction;
+      return Array.from(document.body.children, (child) => {
+        const rect = child.getBoundingClientRect();
+        return Math.round(direction === 'ltr' ? rect.left : root.clientWidth - rect.right);
+      });
+    }, dir);
+    expect(Math.min(...edges)).toBeGreaterThan(0);
+    expect(new Set(edges).size).toBe(1);
+    const check = await page.locator('#news').boundingBox();
+    const label = await page.locator('label[for="news"]').boundingBox();
+    expect(Math.abs(check.y - label.y)).toBeLessThan(4);
+  }
+  await expect(page.locator('summary strong')).toHaveCSS('display', 'inline');
+  await expect(page.locator('label a')).toHaveCSS('display', 'inline');
+  await page.keyboard.press('Tab');
+  const button = page.locator('[aria-pressed]');
+  await button.focus();
+  await expect(button).toHaveCSS('outline-offset', '3px');
+});
+
+test('selected options and field edges remain distinguishable across palettes', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('select[multiple]').selectOption('Sand');
+  const colors = await page
+    .locator('select[multiple] option')
+    .evaluateAll((options) => options.map((option) => getComputedStyle(option).backgroundColor));
+  expect(colors[0]).not.toBe(colors[2]);
+  for (const theme of themes)
+    for (const mode of ['light', 'dark']) {
+      const [edge, surface, thumb, track] = await page.evaluate(
+        ([theme, mode]) => {
+          const root = document.documentElement;
+          root.dataset.theme = theme;
+          root.dataset.mode = mode;
+          const toggle = document.querySelector('#wind');
+          toggle.setAttribute('role', 'switch');
+          const input = getComputedStyle(document.querySelector('#observer'));
+          const ctx = document.createElement('canvas').getContext('2d');
+          return [
+            input.borderTopColor,
+            input.backgroundColor,
+            getComputedStyle(toggle, '::before').backgroundColor,
+            getComputedStyle(toggle).backgroundColor,
+          ].map((color) => {
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, 1, 1);
+            return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+          });
+        },
+        [theme, mode],
+      );
+      for (const [a, b] of [
+        [edge, surface],
+        [thumb, track],
+        [track, surface],
+      ]) {
+        const x = luminance(a),
+          y = luminance(b);
+        expect(
+          (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05),
+          [theme, mode].join(' '),
+        ).toBeGreaterThanOrEqual(3);
+      }
+    }
+});

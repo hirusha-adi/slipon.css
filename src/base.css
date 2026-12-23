@@ -40,42 +40,6 @@
   font-size: 0.875rem;
 }
 
-:where(
-  body:not(:has(> main, > header, > nav, > footer))
-    > :is(
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6,
-      p,
-      ul,
-      ol,
-      dl,
-      form,
-      fieldset,
-      blockquote,
-      pre,
-      article,
-      section,
-      aside,
-      details,
-      figure,
-      hr,
-      address,
-      search,
-      table
-    )
-) {
-  max-inline-size: min(var(--so-width), 100% - 2 * var(--so-gutter));
-  margin-inline: auto;
-}
-
-:where(body > :is(h1, article, form, section, p, fieldset):first-child) {
-  margin-block-start: var(--so-gutter);
-}
-
 :where(nav, nav > ul, nav > ol, menu) {
   display: flex;
   flex-wrap: wrap;
@@ -268,7 +232,7 @@
 
 :where(mark) {
   background: light-dark(#fff0b5, #664a11);
-  color: inherit;
+  color: var(--so-text);
   padding: 0.03em 0.18em;
   border-radius: 0.2em;
 }
@@ -405,4 +369,81 @@
 
 :where(nav > ul, nav > ol) {
   margin: 0;
+}
+
+:where(header > nav + hgroup, body > section + section, main > section + section):where(
+  :not([role='tabpanel'])
+) {
+  margin-block-start: calc(1.75 * var(--so-space));
+}
+
+:where(body > section) {
+  margin-block-end: var(--so-space);
+}
+
+:where(table) {
+  max-inline-size: 100%;
+}
+
+/* Keep gutters on unwrapped documents after resetting browser margins. */
+:where(
+  body:not(:has(> main, > header, > nav, > footer))
+    > :is(
+      hgroup,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      ul,
+      ol,
+      dl,
+      form,
+      fieldset,
+      blockquote,
+      pre,
+      article,
+      section,
+      aside,
+      details,
+      figure,
+      hr,
+      address,
+      search,
+      table
+    )
+) {
+  max-inline-size: min(var(--so-width), 100% - 2 * var(--so-gutter));
+  margin-inline: max(var(--so-gutter), (100% - var(--so-width)) / 2);
+}
+
+:where(
+  body
+    > :is(
+      hgroup,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      article,
+      form,
+      section,
+      p,
+      fieldset,
+      aside,
+      ul,
+      ol,
+      dl,
+      blockquote,
+      table,
+      pre,
+      details,
+      figure
+    ):first-child
+) {
+  margin-block-start: var(--so-gutter);
 }

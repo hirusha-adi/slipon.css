@@ -3,7 +3,6 @@
 :where(table) {
   display: block;
   inline-size: max-content;
-  max-inline-size: 100%;
   overflow: auto;
   border-spacing: 0;
   border: 1px solid var(--so-line);
@@ -22,11 +21,14 @@
   padding: 0.675rem 0.95rem;
   text-align: start;
   vertical-align: middle;
+  overflow-wrap: normal;
   border-block-end: 1px solid var(--so-line);
 }
 
-:where(th) {
-  overflow-wrap: normal;
+@media (max-width: 30rem) {
+  :where(th, td) {
+    padding-inline: 0.5rem;
+  }
 }
 
 :where(th, tfoot) {
@@ -65,11 +67,10 @@
 }
 
 :where(summary) {
-  display: flex;
-  gap: 0.875rem;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
+  position: relative;
   padding-block: 0.9rem;
+  padding-inline-end: 1.5rem;
   cursor: pointer;
   font-weight: 550;
   list-style: none;
@@ -82,9 +83,11 @@
 
 :where(summary)::after {
   content: '';
+  position: absolute;
+  inset-inline-end: 0.125rem;
+  inset-block-start: calc(50% - 0.25rem);
   inline-size: 0.5rem;
   block-size: 0.5rem;
-  flex: none;
   border-inline-end: 1.5px solid currentcolor;
   border-block-end: 1.5px solid currentcolor;
   transform: translateY(-0.1rem) rotate(45deg);

@@ -17,10 +17,10 @@
 
 :where(form > :is(button, input[type='submit'], input[type='reset'], input[type='button'])) {
   align-self: start;
+  justify-self: start;
 }
 
 :where(fieldset) {
-  margin-inline: 0;
   border-color: var(--so-border);
   padding-block-start: var(--so-space);
 }
@@ -30,8 +30,16 @@
   font-weight: 600;
 }
 
-:where(fieldset > :is(label, input, select, textarea) + label, fieldset > div + div) {
+:where(
+  fieldset > :is(label, input, select, textarea) + label,
+  fieldset > div + div,
+  fieldset > label + :is(button, output)
+) {
   margin-block-start: 0.8rem;
+}
+
+:where(fieldset > output) {
+  display: block;
 }
 
 :where(label, legend) {
@@ -60,6 +68,16 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
+  cursor: pointer;
+  font-weight: 450;
+}
+
+:where(label:has(> input:is([type='checkbox'], [type='radio'])):has(> :not(input))) {
+  display: block;
+}
+
+:where(input[id]:is([type='checkbox'], [type='radio']) + label[for]) {
+  display: inline;
   cursor: pointer;
   font-weight: 450;
 }
@@ -105,14 +123,22 @@
   padding: 0.5rem 0.75rem;
   border-radius: var(--so-radius);
   background-color: var(--so-surface);
-  border: 1px solid var(--so-border);
+  border: 1px solid
+    light-dark(
+      color-mix(in srgb, var(--so-muted) 60%, var(--so-border)),
+      color-mix(in srgb, var(--so-muted) 20%, var(--so-border))
+    );
   color: var(--so-text);
   box-shadow: var(--so-shadow);
 }
 
-:where(select, option, optgroup) {
-  color: var(--so-text);
-  background-color: var(--so-surface);
+:where(select:is([multiple], [size]) option:checked) {
+  background: var(--so-primary);
+  color: var(--so-on-primary);
+}
+
+:where(option:disabled:not(:checked), optgroup:disabled) {
+  color: var(--so-muted);
 }
 
 :where(select:not([multiple])) {
@@ -192,13 +218,43 @@
   cursor: pointer;
 }
 
+:where(label > input:is([type='checkbox'], [type='radio']):first-child:not(:only-child)) {
+  margin-inline-end: 0.375rem;
+}
+
+/* Keep a checkbox or radio beside its separate label without changing other forms. */
+:where(:is(form, fieldset):has(> input[id]:is([type='checkbox'], [type='radio']) + label[for])) {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--so-space) 0.625rem;
+}
+
+:where(
+  :is(form, fieldset):has(> input[id]:is([type='checkbox'], [type='radio']) + label[for]) > *
+) {
+  grid-column: 1 / -1;
+}
+
+:where(:is(form, fieldset) > input[id]:is([type='checkbox'], [type='radio']):has(+ label[for])) {
+  grid-column: 1;
+  margin-block-start: 0.15rem;
+}
+
+:where(:is(form, fieldset) > input[id]:is([type='checkbox'], [type='radio']) + label[for]) {
+  grid-column: 2;
+  margin-block-start: 0;
+}
+
 :where(input[type='checkbox'][role='switch']) {
   appearance: none;
   inline-size: 2.25rem;
   block-size: 1.3rem;
   border: 1px solid transparent;
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--so-muted) 80%, var(--so-surface));
+  background: light-dark(
+    color-mix(in srgb, var(--so-muted) 80%, var(--so-surface)),
+    color-mix(in srgb, var(--so-muted) 68%, var(--so-surface))
+  );
   padding: 0.125rem;
 }
 
@@ -258,8 +314,13 @@
   background-color: var(--so-soft);
 }
 
-:where(input, select, textarea, [contenteditable='true']):where(:hover:not(:disabled)) {
-  border-color: color-mix(in srgb, var(--so-muted) 45%, var(--so-border));
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='image']),
+  select,
+  textarea,
+  [contenteditable='true']
+):where(:hover:not(:disabled)) {
+  border-color: var(--so-muted);
 }
 
 :where(input, select, textarea, [contenteditable='true']):where(:focus-visible) {
@@ -347,7 +408,7 @@
   box-shadow: inset 0 1px 2px #0002;
 }
 
-:where(button[aria-pressed='true']) {
+:where(button[aria-pressed='true']:not(:focus-visible)) {
   outline: 1px solid var(--so-primary);
   outline-offset: -1px;
 }

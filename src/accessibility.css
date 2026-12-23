@@ -80,6 +80,7 @@
 
   :where(th, td) {
     white-space: normal;
+    overflow-wrap: anywhere;
     padding: 0.35em;
   }
 
