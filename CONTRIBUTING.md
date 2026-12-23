@@ -17,6 +17,7 @@ The development server listens on [localhost](http://127.0.0.1:4173/) and rebuil
 - Add regression cases to [the tests](tests). Fixtures at `/tests/fixtures/` are available on the development server. Check narrow layouts, long content, focus, forced colors, reduced motion, dark and light appearance, native controls and the JavaScript-disabled path.
 - For components, edit [the catalog](scripts/catalog.js). The same markup powers previews, snippets and search. Keep optional JavaScript documented in [the API guide](docs/enhancements.md).
 - Static pages are assembled in `scripts/site.js`. Browser assets and the three examples are in `site/`. Keep links relative. Add attribution for any new third-party assets to [the credits](docs/credits.md).
+- Edit [the shared element catalogue](scripts/example-elements.html) once for all three examples. The build inserts it into each page at the include comment. Keep gallery styles and behavior in `site/examples/elements.css` and `site/examples/elements.js`. The list should remain readable with JavaScript off.
 
 ## Before opening a pull request
 

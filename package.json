@@ -46,7 +46,7 @@
     "build": "node scripts/build.js && npm pack --ignore-scripts --silent --pack-destination _build",
     "dev": "node scripts/serve.js --watch",
     "preview": "node scripts/serve.js",
-    "lint": "eslint . && stylelint 'src/*.css' 'site/*.css'",
+    "lint": "eslint . && stylelint 'src/*.css' 'site/**/*.css'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build && playwright test",

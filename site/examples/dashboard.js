@@ -6,7 +6,7 @@ const editor = byId('editor');
 const form = editor.querySelector('form');
 const query = byId('query');
 const filter = byId('filter');
-const body = document.querySelector('tbody');
+const body = document.querySelector('[data-so-sort] tbody');
 const states = Array.from(form.elements.state.options, (option) => option.value);
 let editing, removed;
 let tasks = [

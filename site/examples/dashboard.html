@@ -9,6 +9,8 @@
       content="An editable project board with local task storage, filters and estimates."
     />
     <link rel="stylesheet" href="../dist/slipon.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <script type="module" src="elements.js"></script>
     <style>
       :root {
         --so-width: 65rem;
@@ -58,15 +60,15 @@
       #actions [type='submit'] {
         margin-inline-start: auto;
       }
-      td:last-child {
+      [data-so-sort] td:last-child {
         text-align: end;
       }
-      table {
+      table[data-so-sort] {
         min-width: 36rem;
       }
-      th,
-      td:last-child,
-      .so-badge {
+      [data-so-sort] th,
+      [data-so-sort] td:last-child,
+      [data-so-sort] .so-badge {
         white-space: nowrap;
       }
       @media (width < 44rem) {
@@ -82,56 +84,56 @@
         #metrics p {
           font-size: 0.875rem;
         }
-        table {
+        table[data-so-sort] {
           display: block;
           min-width: 0;
         }
-        thead,
-        tbody {
+        [data-so-sort] thead,
+        [data-so-sort] tbody {
           display: block;
         }
-        tr:not([hidden]) {
+        [data-so-sort] tr:not([hidden]) {
           display: grid;
           grid-template-columns: minmax(0, 1fr) auto auto;
           align-items: center;
           gap: 0.4rem 0.6rem;
           padding: 0.85rem;
         }
-        thead tr:not([hidden]) {
+        [data-so-sort] thead tr:not([hidden]) {
           grid-template-columns: repeat(4, 1fr);
         }
-        tbody tr + tr {
+        [data-so-sort] tbody tr + tr {
           border-top: 1px solid var(--so-line);
         }
-        th,
-        td {
+        [data-so-sort] th,
+        [data-so-sort] td {
           border-bottom: 0;
           padding: 0;
         }
-        th:last-child {
+        [data-so-sort] th:last-child {
           position: absolute;
         }
-        td:first-child {
+        [data-so-sort] td:first-child {
           grid-column: 1 / 3;
           font-weight: 600;
         }
-        td:last-child {
+        [data-so-sort] td:last-child {
           grid-column: 3;
           grid-row: 1;
         }
-        td:nth-child(4)::after {
+        [data-so-sort] td:nth-child(4)::after {
           content: ' h';
         }
       }
       @media (width < 25rem) {
-        thead tr:not([hidden]) {
+        [data-so-sort] thead tr:not([hidden]) {
           grid-template-columns: repeat(2, 1fr);
         }
       }
     </style>
     <script type="module" src="dashboard.js"></script>
   </head>
-  <body>
+  <body id="top">
     <header>
       <nav aria-label="Workspace">
         <strong class="so-row">
@@ -146,7 +148,10 @@
           </svg>
           Relay
         </strong>
-        <a href="../examples.html">All examples ↗</a>
+        <ul>
+          <li><a href="#elements">All elements</a></li>
+          <li><a href="../examples.html">All examples ↗</a></li>
+        </ul>
       </nav>
     </header>
     <main class="so-stack">
@@ -212,6 +217,7 @@
           <button class="so-secondary so-small" id="undo">Undo</button>
         </div>
       </article>
+      <!-- Include scripts/example-elements.html -->
     </main>
     <footer>
       <small id="storage">Your changes stay in this browser.</small>

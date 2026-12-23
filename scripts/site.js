@@ -60,6 +60,7 @@ ${js ? '<script type="module">' + js + '</script>' : ''}
 </body></html>`;
 export function render(options) {
   const get = (path) => readFileSync('site/' + path, 'utf8');
+  const elements = readFileSync('scripts/example-elements.html', 'utf8');
   const pages = {
     index: home(options),
     docs: docs(options),
@@ -75,6 +76,15 @@ export function render(options) {
   return {
     ...Object.fromEntries(
       Object.entries(pages).map(([k, v]) => [k, shell(k, v, search, options.version)]),
+    ),
+    ...Object.fromEntries(
+      examplesList.map(([name, , , theme]) => [
+        'examples/' + name,
+        get('examples/' + name + '.html').replace(
+          '<!-- Include scripts/example-elements.html -->',
+          () => elements.replaceAll('{{theme}}', theme),
+        ),
+      ]),
     ),
     elements: readFileSync('tests/fixtures/native.html', 'utf8').replace(
       'href="/dist',

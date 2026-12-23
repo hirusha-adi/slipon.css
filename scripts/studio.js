@@ -22,7 +22,7 @@ export const examplesList = [
   [
     'journal',
     'Fieldwork Journal',
-    'A mountain essay with original illustrations. Just HTML and SlipOn.css, without a single class or script.',
+    'An illustrated mountain essay written in classless HTML. Read it with JavaScript off.',
     'Neutral',
   ],
   [
@@ -36,7 +36,7 @@ export function examples() {
   return (
     heading(
       'Examples',
-      'Explore three complete sites. Each uses the same stylesheet, from a classless journal to an interactive project tracker.',
+      'Explore three sites built with one stylesheet. Each includes a full set of HTML elements in its own theme.',
     ) +
     `<div class="sites">${examplesList
       .map(
@@ -46,7 +46,11 @@ export function examples() {
  </a>
  <div class="site-caption">
  <div class="spread"><h2><a href="examples/${id}.html">${name} ${icon('ArrowUpRight', 18)}</a></h2><span class="so-badge">${theme}</span></div>
- <p>${desc}</p><a href="${repo}/blob/main/site/examples/${id}.html" class="view-source">${icon('CodeXml', 16)} View source</a>
+ <p>${desc}</p>
+ <div class="spread">
+ <a href="examples/${id}.html#elements" class="view-source" aria-label="All elements in ${name}">${icon('List', 16)} All elements</a>
+ <a href="${repo}/blob/main/site/examples/${id}.html" class="view-source" aria-label="View source for ${name}">${icon('CodeXml', 16)} View source</a>
+ </div>
  </div>
  </article>`,
       )
