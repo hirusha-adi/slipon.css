@@ -26,6 +26,14 @@ function navigate(items, current, key, vertical, rtl = false) {
   if (key === previous) return items.at(items.indexOf(current) - 1);
 }
 
+// aria-disabled conveys state without suppressing native link or button activation.
+function preventDisabled(event) {
+  if (event.target.closest('button[aria-disabled="true"], a[aria-disabled="true"]')) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+}
+
 function tabs(list) {
   const triggers = all(list, ':scope > button[aria-controls]');
   const panels = triggers.map((tab) => byId(tab.getAttribute('aria-controls')));
@@ -43,6 +51,7 @@ function tabs(list) {
   }
 
   list.setAttribute('role', 'tablist');
+  list.addEventListener('click', preventDisabled, true);
   triggers.forEach((tab, i) => {
     const panel = panels[i];
     tab.setAttribute('role', 'tab');
@@ -73,6 +82,7 @@ function command(dialog) {
   field.setAttribute('aria-autocomplete', 'list');
   field.setAttribute('aria-controls', identify(list));
   list.setAttribute('role', 'listbox');
+  list.addEventListener('click', preventDisabled, true);
   if (!list.hasAttribute('aria-label') && !list.hasAttribute('aria-labelledby')) {
     list.setAttribute('aria-labelledby', identify(field));
   }
@@ -151,12 +161,19 @@ function position(panel, anchor, tooltip = false) {
       cleanup();
       return;
     }
-    if (!anchor.getClientRects().length) {
+    const rect = anchor.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
+    if (
+      !rect.width ||
+      !rect.height ||
+      rect.bottom < 0 ||
+      rect.top > clientHeight ||
+      rect.right < 0 ||
+      rect.left > clientWidth
+    ) {
       panel.hidePopover();
       return;
     }
-    const rect = anchor.getBoundingClientRect();
-    const { clientWidth, clientHeight } = document.documentElement;
     const width = panel.offsetWidth;
     const height = panel.offsetHeight;
     const end = (panel.dataset.soMenu === 'end') !== anchor.matches(':dir(rtl)');
@@ -191,6 +208,7 @@ function menu(panel) {
   trigger.setAttribute('aria-haspopup', 'menu');
   trigger.setAttribute('aria-expanded', 'false');
   panel.setAttribute('role', 'menu');
+  panel.addEventListener('click', preventDisabled, true);
   if (!panel.hasAttribute('aria-labelledby') && !panel.hasAttribute('aria-label')) {
     panel.setAttribute('aria-labelledby', identify(trigger));
   }
@@ -235,6 +253,7 @@ function menu(panel) {
     if (item && !disabled(item)) close();
   });
   panel.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) return;
     if (event.key === 'Escape' || event.key === 'Tab') {
       if (event.key === 'Escape') event.preventDefault();
       close();
@@ -282,8 +301,10 @@ function tooltip(anchor) {
       if (!anchor.matches(':focus-visible, :hover') && !tip.matches(':hover')) hide();
     }, 150);
   }
-  function show() {
+  function show(touch = false) {
     clearTimeout(timer);
+    // A touch hint can cover a neighboring control. Keep the next tap available to it.
+    tip.style.pointerEvents = touch ? 'none' : '';
     if (!anchor.isConnected || tip.matches(':popover-open')) return;
     tip.showPopover();
     const options = { signal: position(tip, anchor, true), capture: true };
@@ -314,7 +335,7 @@ function tooltip(anchor) {
     if (event.pointerType !== 'touch') timer = setTimeout(show, 300);
   });
   anchor.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'touch') show();
+    if (event.pointerType === 'touch') show(true);
   });
   anchor.addEventListener('pointerleave', (event) => {
     if (event.pointerType !== 'touch') leave();
@@ -360,7 +381,10 @@ function sortable(table) {
 // The native dialog top layer makes the rest of the page inert. Mount notifications
 // inside the active modal so they stay visible, interactive and exposed to AT.
 export function toast(message, { duration = 5000, dismissLabel = 'Dismiss' } = {}) {
-  const host = document.activeElement?.closest('dialog:modal') || document.body;
+  const host =
+    document.activeElement?.closest('dialog:modal') ||
+    document.querySelector('dialog:modal') ||
+    document.body;
   let region = host.querySelector(':scope > .so-toasts');
   if (!region) {
     region = document.createElement('div');
@@ -380,6 +404,7 @@ export function toast(message, { duration = 5000, dismissLabel = 'Dismiss' } = {
   region.append(note);
   requestAnimationFrame(() => {
     text.textContent = message;
+    if (!region.matches(':focus-within')) region.scrollTop = region.scrollHeight;
   });
 
   let timer;
@@ -421,12 +446,14 @@ async function copy(source) {
 
 function launchers() {
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-so-copy], [data-so-open], [data-so-close]');
+    const button = event.target.closest?.('[data-so-copy], [data-so-open], [data-so-close]');
     if (!button || disabled(button) || event.defaultPrevented) return;
     event.preventDefault();
     const { soOpen, soCopy } = button.dataset;
-    if (soOpen) byId(soOpen)?.showModal?.();
-    else if (soCopy) {
+    if (soOpen) {
+      const dialog = byId(soOpen);
+      if (dialog && !dialog.open) dialog.showModal?.();
+    } else if (soCopy) {
       const source = byId(soCopy);
       if (source) copy(source);
     } else if (button.hasAttribute('data-so-close')) button.closest('dialog')?.close();

@@ -84,7 +84,7 @@ test('popover menu opens by pointer and by arrow, wraps and supports quick selec
   await expect(page.getByRole('menu')).toHaveCount(0);
 });
 
-test('tooltips expose a description before opening and support Escape, hover and touch', async ({
+test('tooltips expose a description before opening and support Escape and hover', async ({
   page,
 }) => {
   const inspect = page.getByRole('button', { name: 'Inspect' });
@@ -103,10 +103,32 @@ test('tooltips expose a description before opening and support Escape, hover and
   await expect(tip).toBeVisible();
   await page.mouse.move(1, 1);
   await expect(tip).toHaveCount(0);
-  await inspect.dispatchEvent('pointerdown', { pointerType: 'touch' });
-  await expect(tip).toBeVisible();
-  await page.getByRole('heading').click();
-  await expect(tip).toHaveCount(0);
+});
+
+test.describe('touch controls', () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 580 } });
+  test('tap displays a hint and keeps command choices operable', async ({ page }) => {
+    const tip = page.getByRole('tooltip');
+    await page.getByRole('button', { name: 'Inspect' }).tap();
+    await expect(tip).toBeInViewport({ ratio: 0.99 });
+    await page.getByRole('button', { name: 'Search' }).tap();
+    await expect(tip).toHaveCount(0);
+    await page.getByRole('combobox').fill('team');
+    await page.getByRole('option').tap();
+    await expect(page).toHaveURL(/#team$/);
+  });
+});
+
+test.describe('progressive fallback', () => {
+  test.use({ javaScriptEnabled: false });
+  test('readers retain all panel content, standard tables and a native menu', async ({ page }) => {
+    await expect(page.locator('[data-so-tabs]')).toBeHidden();
+    for (const id of ['#files', '#alerts', '#people']) await expect(page.locator(id)).toBeVisible();
+    await expect(page.getByRole('columnheader')).toHaveCount(3);
+    await expect(page.locator('table button')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Actions' }).click();
+    await expect(page.getByRole('link', { name: 'Team' })).toBeVisible();
+  });
 });
 
 test('sorting is stable, maintains aria-sort and leaves blanks last', async ({ page }) => {
@@ -131,6 +153,19 @@ test('clipboard fallback selects the visible code and announces manual copy', as
   expect(await page.evaluate(() => document.getSelection().toString())).toBe('File <name> & path');
   await page.getByRole('button', { name: 'Dismiss' }).click();
   await expect(page.getByRole('status')).toHaveCount(0);
+});
+
+test('copy buttons write the exact text to the browser clipboard', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  if (browserName === 'chromium')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.getByRole('button', { name: 'Copy' }).click();
+  await expect(page.getByRole('status')).toHaveText('Copied to clipboard');
+  if (browserName === 'chromium')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('File <name> & path');
 });
 
 test('toasts in a modal are readable, escape markup and leave on close', async ({ page }) => {
