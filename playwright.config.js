@@ -14,6 +14,7 @@ export default defineConfig({
   },
   projects: ['chromium', 'firefox', 'webkit'].map((browserName) => ({
     name: browserName,
+    testIgnore: browserName === 'chromium' ? [] : ['**/a11y.spec.js'],
     use: { browserName },
   })),
 });
