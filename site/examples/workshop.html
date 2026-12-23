@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="grove">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conference planner · Type Day</title>
+    <meta
+      name="description"
+      content="Pick sessions for a day of type design and export a personal calendar."
+    />
+    <link rel="stylesheet" href="../dist/slipon.css" />
+    <style>
+      :root {
+        --so-width: 67rem;
+      }
+      #programme {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: clamp(1rem, 4vw, 3rem);
+        align-items: start;
+      }
+      #plan {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100dvh - 2rem);
+        overflow: auto;
+      }
+      #plan button {
+        width: 100%;
+      }
+      #plan li {
+        margin-block-end: 0.75rem;
+      }
+      #conflicts {
+        color: var(--so-danger);
+      }
+      #sessions article:has(:checked) {
+        border-color: var(--so-accent);
+      }
+      #sessions h3 {
+        margin-block-start: 0.5rem;
+      }
+      #sessions article > p:first-child {
+        margin: 0;
+      }
+      @media (width < 48rem) {
+        #programme {
+          display: block;
+        }
+        #plan {
+          position: static;
+          max-height: none;
+          margin-block-start: 1.5rem;
+        }
+      }
+    </style>
+    <script src="workshop.js" defer></script>
+  </head>
+  <body id="top">
+    <header>
+      <nav aria-label="Conference">
+        <strong class="so-row">
+          <svg
+            width="38"
+            height="32"
+            viewBox="0 0 38 32"
+            fill="var(--so-primary)"
+            aria-hidden="true"
+          >
+            <path d="M2 2h23v6h-8v17h-7V8H2z" />
+            <path d="M6 8h24v5h-9v17h-6V13H6z" opacity=".4" />
+            <path d="M29 2h7v6h-7z" />
+          </svg>
+          Type Day 2027
+        </strong>
+        <ul>
+          <li><a href="#plan">My plan</a></li>
+          <li><a href="../examples.html">All examples ↗</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <hgroup>
+        <h1>A day in type</h1>
+        <p>
+          <time datetime="2027-03-20">Saturday 20 March 2027</time>
+          · London (GMT)
+        </p>
+      </hgroup>
+      <p>Choose your sessions, check for overlaps and download a calendar for the day.</p>
+      <noscript>Enable JavaScript to check for overlaps and download your calendar.</noscript>
+      <hr />
+      <div id="programme">
+        <section id="sessions" aria-label="Programme">
+          <h2>Morning</h2>
+          <article>
+            <p>
+              <small>
+                <time>09:00</time>
+                –
+                <time>09:45</time>
+                · Assembly Hall
+              </small>
+            </p>
+            <h3>Letters in public</h3>
+            <p>
+              Mina Bell opens the day with a walk through the painted signs of Deptford, from the
+              market to the river.
+            </p>
+            <label>
+              <input type="checkbox" id="public" aria-label="Add to my plan – Letters in public" />
+              Add to my plan
+            </label>
+          </article>
+          <article>
+            <p>
+              <small>
+                <time>10:00</time>
+                –
+                <time>11:30</time>
+                · Print Room
+              </small>
+            </p>
+            <h3>Cut your first wood type</h3>
+            <p>
+              Follow Jay Ellis from a pencil sketch to a hand-printed proof. All tools and blocks
+              are provided.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                id="wood"
+                aria-label="Add to my plan – Cut your first wood type"
+              />
+              Add to my plan
+            </label>
+          </article>
+          <article>
+            <p>
+              <small>
+                <time>10:15</time>
+                –
+                <time>11:00</time>
+                · Assembly Hall
+              </small>
+            </p>
+            <h3>Reading at a glance</h3>
+            <p>
+              How much time do we have to recognise a letter on a moving bus? Ada Liang shares a
+              series of wayfinding experiments.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                id="glance"
+                aria-label="Add to my plan – Reading at a glance"
+              />
+              Add to my plan
+            </label>
+          </article>
+          <article>
+            <p>
+              <small>
+                <time>11:45</time>
+                –
+                <time>12:30</time>
+                · Assembly Hall
+              </small>
+            </p>
+            <h3>The second alphabet</h3>
+            <p>
+              Two type designers compare notes on harmonising the line heights of Latin and Tamil in
+              one family.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                id="alphabet"
+                aria-label="Add to my plan – The second alphabet"
+              />
+              Add to my plan
+            </label>
+          </article>
+          <h2>Afternoon</h2>
+          <article>
+            <p>
+              <small>
+                <time>13:30</time>
+                –
+                <time>15:00</time>
+                · Print Room
+              </small>
+            </p>
+            <h3>One sheet, eight pages</h3>
+            <p>
+              Bring a short text. Nico Rossi will show you how to set, print and fold it into a
+              pocket book.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                id="pages"
+                aria-label="Add to my plan – One sheet, eight pages"
+              />
+              Add to my plan
+            </label>
+          </article>
+          <article>
+            <p>
+              <small>
+                <time>14:00</time>
+                –
+                <time>14:45</time>
+                · Assembly Hall
+              </small>
+            </p>
+            <h3>Designing the space between</h3>
+            <p>
+              See how small changes to a single pair of glyphs affect the texture of an entire
+              paragraph.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                id="space"
+                aria-label="Add to my plan – Designing the space between"
+              />
+              Add to my plan
+            </label>
+          </article>
+          <article>
+            <p>
+              <small>
+                <time>15:15</time>
+                –
+                <time>16:30</time>
+                · Assembly Hall
+              </small>
+            </p>
+            <h3>Open type crit</h3>
+            <p>
+              Bring a work in progress or join the audience as four designers share their latest
+              proofs.
+            </p>
+            <label>
+              <input type="checkbox" id="crit" aria-label="Add to my plan – Open type crit" />
+              Add to my plan
+            </label>
+          </article>
+          <a href="#plan">Review my plan ↓</a>
+        </section>
+        <aside id="plan" aria-labelledby="my-plan">
+          <h2 id="my-plan">My plan</h2>
+          <p id="count" role="status">No sessions selected.</p>
+          <ol id="itinerary"></ol>
+          <p id="conflicts" role="alert"></p>
+          <button id="download" disabled>Download calendar (.ics)</button>
+          <p><button id="clear" class="so-ghost" disabled>Clear plan</button></p>
+          <small id="storage">Selections are saved in this browser.</small>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <nav aria-label="Footer">
+        <small>Type Day 2027 · London</small>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </footer>
+  </body>
+</html>

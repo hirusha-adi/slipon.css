@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="cobalt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio launch · Relay</title>
+    <meta
+      name="description"
+      content="An editable project board with local task storage, filters and estimates."
+    />
+    <link rel="stylesheet" href="../dist/slipon.css" />
+    <style>
+      :root {
+        --so-width: 65rem;
+      }
+      #project,
+      #filters,
+      #actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      #project h1,
+      #metrics article,
+      #metrics p,
+      #metrics h2 {
+        margin: 0;
+      }
+      #metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #metrics article {
+        display: grid;
+        grid-template-rows: 1fr auto auto;
+        gap: 0.5rem;
+      }
+      #metrics progress {
+        min-width: 0;
+      }
+      #results {
+        margin-block-start: 0.75rem;
+        font-size: 0.875rem;
+      }
+      #metrics article:first-child {
+        --so-primary: var(--so-muted);
+      }
+      #metrics article:last-child {
+        --so-primary: var(--so-success);
+      }
+      #filters input {
+        flex: 1 1 13rem;
+      }
+      #filters select {
+        width: auto;
+      }
+      #actions [type='submit'] {
+        margin-inline-start: auto;
+      }
+      td:last-child {
+        text-align: end;
+      }
+      table {
+        min-width: 36rem;
+      }
+      th,
+      td:last-child,
+      .so-badge {
+        white-space: nowrap;
+      }
+      @media (width < 44rem) {
+        #metrics {
+          gap: 0.5rem;
+        }
+        #metrics article {
+          padding: 0.625rem;
+        }
+        #metrics h2 {
+          font-size: clamp(0.875rem, 4vw, 1rem);
+        }
+        #metrics p {
+          font-size: 0.875rem;
+        }
+        table {
+          display: block;
+          min-width: 0;
+        }
+        thead,
+        tbody {
+          display: block;
+        }
+        tr:not([hidden]) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto auto;
+          align-items: center;
+          gap: 0.4rem 0.6rem;
+          padding: 0.85rem;
+        }
+        thead tr:not([hidden]) {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        tbody tr + tr {
+          border-top: 1px solid var(--so-line);
+        }
+        th,
+        td {
+          border-bottom: 0;
+          padding: 0;
+        }
+        th:last-child {
+          position: absolute;
+        }
+        td:first-child {
+          grid-column: 1 / 3;
+          font-weight: 600;
+        }
+        td:last-child {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        td:nth-child(4)::after {
+          content: ' h';
+        }
+      }
+      @media (width < 25rem) {
+        thead tr:not([hidden]) {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+    <script type="module" src="dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Workspace">
+        <strong class="so-row">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            aria-hidden="true"
+            fill="var(--so-primary)"
+          >
+            <path d="M1 2h16a10 10 0 0 1 0 20h-3l4.5-6H17a4 4 0 0 0 0-8H1zM1 11h13L3 26H1z" />
+          </svg>
+          Relay
+        </strong>
+        <a href="../examples.html">All examples ↗</a>
+      </nav>
+    </header>
+    <main class="so-stack">
+      <div id="project">
+        <hgroup>
+          <h1>Studio launch</h1>
+          <p id="summary"></p>
+        </hgroup>
+        <button id="add" aria-haspopup="dialog">+ New task</button>
+      </div>
+      <noscript>Enable JavaScript to load your project board.</noscript>
+      <section id="metrics" aria-label="Progress by status" class="so-grid">
+        <article>
+          <h2>To do</h2>
+          <p></p>
+          <progress aria-label="To do"></progress>
+        </article>
+        <article>
+          <h2>In progress</h2>
+          <p></p>
+          <progress aria-label="In progress"></progress>
+        </article>
+        <article>
+          <h2>Complete</h2>
+          <p></p>
+          <progress aria-label="Complete"></progress>
+        </article>
+      </section>
+      <article aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Tasks</h2>
+        <search id="filters" aria-label="Filter tasks">
+          <input
+            id="query"
+            aria-label="Search tasks or owners"
+            type="search"
+            placeholder="Search tasks or owners"
+          />
+          <select id="filter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option>To do</option>
+            <option>In progress</option>
+            <option>Complete</option>
+          </select>
+        </search>
+        <div class="so-scroll" tabindex="0" role="region" aria-labelledby="tasks-title">
+          <table data-so-sort aria-labelledby="tasks-title">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Status</th>
+                <th scope="col" data-so-type="number">Hours</th>
+                <th scope="col" data-so-type="none"><span class="so-sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p role="status" id="results" class="so-muted"></p>
+        <button class="so-outline" id="reset" hidden>Clear filters</button>
+        <div id="removed" class="so-row" hidden>
+          <span role="status">Task removed</span>
+          <button class="so-secondary so-small" id="undo">Undo</button>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <small id="storage">Your changes stay in this browser.</small>
+    </footer>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">New task</h2>
+      <form>
+        <label>
+          Task
+          <input
+            name="title"
+            required
+            maxlength="120"
+            pattern=".*\S.*"
+            title="Enter a task name"
+            autofocus
+          />
+        </label>
+        <label>
+          Owner
+          <input name="owner" required maxlength="50" pattern=".*\S.*" title="Enter an owner" />
+        </label>
+        <label>
+          Status
+          <select name="state">
+            <option>To do</option>
+            <option>In progress</option>
+            <option>Complete</option>
+          </select>
+        </label>
+        <label>
+          Estimated hours
+          <input name="hours" type="number" min="0.5" max="999" step="0.5" value="1" required />
+        </label>
+        <div id="actions">
+          <button type="button" class="so-danger" id="remove">Delete</button>
+          <button type="button" class="so-ghost" data-so-close>Cancel</button>
+          <button type="submit">Save task</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
