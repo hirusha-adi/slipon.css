@@ -147,7 +147,7 @@ The default comparison uses the browser's locale and natural number ordering. Se
 ## Copy controls
 
 ```html
-<pre><code id="install">npm install slipon.css</code></pre>
+<pre><code id="install">npm run build</code></pre>
 <button type="button" data-so-copy="install">Copy command</button>
 ```
 

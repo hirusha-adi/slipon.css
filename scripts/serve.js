@@ -13,8 +13,19 @@ const types = {
   '.webp': 'image/webp',
   '.png': 'image/png',
 };
-const build = () => execFileSync(process.execPath, ['scripts/build.js'], { stdio: 'inherit' });
-if (process.argv.includes('--watch')) {
+const dev = process.argv.includes('--watch');
+const build = () => {
+  execFileSync(process.execPath, ['scripts/build.js', '--dev'], { stdio: 'inherit' });
+  execFileSync(process.execPath, [
+    process.env.npm_execpath,
+    'pack',
+    '--silent',
+    '--ignore-scripts',
+    '--pack-destination',
+    '.tmp/dev',
+  ]);
+};
+if (dev) {
   build();
   let timer;
   for (const directory of ['src', 'site', 'scripts']) {
@@ -41,7 +52,7 @@ createServer((req, res) => {
   }
   if (path.includes('\0')) return missing();
   const fixture = path.startsWith('/tests/fixtures/');
-  const root = resolve(fixture ? 'tests/fixtures' : '_build');
+  const root = resolve(fixture ? 'tests/fixtures' : dev ? '.tmp/dev' : '_build');
   if (path.endsWith('/')) path += 'index.html';
   const file = resolve(root, '.' + (fixture ? path.slice('/tests/fixtures'.length) : path));
   if (!file.startsWith(root + sep)) return missing();

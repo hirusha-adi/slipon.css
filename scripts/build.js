@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { render } from './site.js';
+import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { transformSync } from 'esbuild';
 import { format } from 'prettier';
 
+const out = process.argv.includes('--dev') ? '.tmp/dev' : '_build';
 const read = (file) => readFileSync(file, 'utf8');
 const { version } = JSON.parse(read('package.json'));
 const banner = `/*! SlipOn.css v${version} | MIT | github.com/hirusha-adi/slipon.css */\n`;
@@ -31,19 +33,19 @@ for (const [ext, source] of Object.entries({ css, js })) {
   console.log(`slipon.min.${ext} · ${bytes[ext]} bytes gzipped`);
 }
 if (bytes.css > 12288 || bytes.js > 6144) throw Error('Compressed size budget exceeded');
-rmSync('_build', { force: true, recursive: true });
-cpSync('site', '_build', { recursive: true });
-cpSync('dist', '_build/dist', { recursive: true });
+rmSync(out, { force: true, recursive: true });
+cpSync('site', out, { recursive: true });
+cpSync('dist', out + '/dist', { recursive: true });
 for (const name of ['geist', 'geist-mono']) {
   const base = 'node_modules/@fontsource-variable/' + name;
-  cpSync(base + '/files/' + name + '-latin-wght-normal.woff2', '_build/assets/' + name + '.woff2');
-  cpSync(base + '/LICENSE', '_build/assets/' + name + '-license.txt');
+  cpSync(base + '/files/' + name + '-latin-wght-normal.woff2', out + '/assets/' + name + '.woff2');
+  cpSync(base + '/LICENSE', out + '/assets/' + name + '-license.txt');
 }
-cpSync('node_modules/lucide/LICENSE', '_build/assets/lucide-license.txt');
-cpSync('LICENSE', '_build/LICENSE.txt');
-writeFileSync('_build/.nojekyll', '');
-if (existsSync('scripts/site.js')) {
-  const { render } = await import('./site.js');
-  for (const [name, html] of Object.entries(render({ version, bytes })))
-    writeFileSync('_build/' + name + '.html', html);
+cpSync('node_modules/lucide/LICENSE', out + '/assets/lucide-license.txt');
+cpSync('LICENSE', out + '/LICENSE.txt');
+writeFileSync(out + '/.nojekyll', '');
+cpSync('node_modules/highlight.js/LICENSE', out + '/assets/highlight-license.txt');
+cpSync('node_modules/simple-icons/LICENSE.md', out + '/assets/simple-icons-license.txt');
+for (const [name, html] of Object.entries(render({ version, bytes }))) {
+  writeFileSync(out + '/' + name + '.html', html);
 }

@@ -43,7 +43,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && npm pack --ignore-scripts --silent --pack-destination _build",
     "dev": "node scripts/serve.js --watch",
     "preview": "node scripts/serve.js",
     "lint": "eslint . && stylelint 'src/*.css' 'site/*.css'",
@@ -51,7 +51,8 @@
     "format:check": "prettier --check .",
     "test": "npm run build && playwright test",
     "check": "npm run lint && npm run format:check && npm test",
-    "prepack": "npm run build"
+    "prepack": "node scripts/build.js",
+    "verify:package": "node scripts/verify-package.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -62,8 +63,10 @@
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "highlight.js": "11.13.0",
     "lucide": "1.96.0",
     "prettier": "3.10.3",
+    "simple-icons": "16.41.0",
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0"
   }
