@@ -1343,3 +1343,11 @@ svg {
 .hljs-comment {
   color: var(--so-muted);
 }
+
+#finder footer {
+  justify-content: space-between;
+  align-items: center;
+  color: var(--so-muted);
+  font-size: 0.85rem;
+  padding-inline-start: 1rem;
+}

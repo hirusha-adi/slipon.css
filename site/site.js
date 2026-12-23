@@ -77,7 +77,10 @@ if (jump) {
   });
   const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
   const update = () => {
-    const section = sections.findLast((el) => el.getBoundingClientRect().top <= 115) || sections[0];
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const section = atEnd
+      ? sections.at(-1)
+      : sections.findLast((el) => el.getBoundingClientRect().top <= 115) || sections[0];
     if (jump.value === '#' + section.id && document.querySelector('.sidebar [aria-current]'))
       return;
     jump.value = '#' + section.id;

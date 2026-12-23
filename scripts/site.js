@@ -40,7 +40,8 @@ ${brand}<nav aria-label="Main">${navLinks(name)}</nav>
 <dialog id="finder" data-so-command data-so-shortcut="k" aria-label="Search documentation">
 <input type="search" aria-label="Search" placeholder="Search docs, components and examples…" autofocus>
 <div data-so-results>${[...Object.entries(pages).map(([file, t]) => [file + '.html', t, 'Page']), ...search].map(([url, t, group, keywords = '']) => `<a href="${url}" data-so-keywords="${keywords}">${icon(group === 'Components' ? 'Box' : 'FileText', 16)} ${t} <small>${group}</small></a>`).join('')}</div>
-<p data-so-empty hidden>No matching pages.</p></dialog>
+<p data-so-empty hidden>No matching pages.</p>
+<footer><small>↑ ↓ to move · Enter to open</small><button class="so-ghost so-small" data-so-close>Close</button></footer></dialog>
 <main id="main" class="wrap">${main}</main>
 <footer class="foot"><div class="wrap spread"><span>SlipOn.css ${version} &nbsp;·&nbsp; <a href="LICENSE.txt">MIT License</a></span>
 <div class="so-row"><a href="${repo}">GitHub</a><a href="${repo}/issues">Issues</a><a href="docs.html#release">Changelog</a></div></div></footer></body></html>`;
